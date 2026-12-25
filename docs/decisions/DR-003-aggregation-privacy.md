@@ -15,7 +15,7 @@
 
 **Why:** The catalogue serves researchers, journalists, and civic builders who need aggregate insights (regional health outcomes, justice trends, infrastructure gaps), not individual-level analysis. Aggregate data is legally safe, ethically defensible, and redistributable without restriction. SA2 (suburbs) is the finest geography that balances granularity with privacy—below that, suppression rules fragment datasets.
 
-**What happened:** Applied to 95 datasets curated July 2024. All datasets are aggregate: counts/rates by region, demographic, or time period. Geography is predominantly state-wide, LGA (Local Government Area, ~70 in SA), or SA2 (~250 in SA). Zero individual records are included. This excluded 8 candidate datasets that were available only as microdata or fine geocoded points.
+**What happened:** Applied to 94 datasets curated July 2024. All datasets are aggregate: counts/rates by region, demographic, or time period. Geography is predominantly state-wide, LGA (Local Government Area, ~70 in SA), or SA2 (~250 in SA). Zero individual records are included. This excluded 8 candidate datasets that were available only as microdata or fine geocoded points.
 
 **What I'd change:** For datasets where SA2-level data exists but is suppressed due to small counts (n<5), document the suppression logic and state the coverage loss (e.g., "87% of SA2s reported; 13% suppressed"). This clarifies data quality without violating privacy.
 

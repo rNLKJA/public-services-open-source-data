@@ -1,12 +1,12 @@
 # SA & AU Open Data Atlas — Web Application
 
-A modern, searchable catalogue browser for South Australian and Australian government open datasets. This Next.js application provides an accessible interface to explore 95+ curated open data resources with rigorous quality metrics, provenance tracking, and statistical showcase analyses.
+A modern, searchable catalogue browser for South Australian and Australian government open datasets. This Next.js application provides an accessible interface to explore 94+ curated open data resources with rigorous quality metrics, provenance tracking, and statistical showcase analyses.
 
 ## Features
 
 ### Core Catalogue
 
-- **Searchable Catalogue**: Browse and filter 95+ datasets by domain, licence, format, and keywords
+- **Searchable Catalogue**: Browse and filter 94+ datasets by domain, licence, format, and keywords
 - **Hero Datasets**: Featured high-impact datasets on the landing page
 - **Responsive Design**: Mobile-first interface with dark mode support
 - **Civic Design Language**: Federal blue and SA red colour palette with tabular typography
@@ -84,7 +84,7 @@ pnpm start
 
 ## Data Generation
 
-The catalogue and hero dataset metadata are generated from the original 95+ datasets in the `original/` directory via Python scripts in `scripts/`. See the root README for details on data provenance and regeneration.
+The catalogue and hero dataset metadata are generated from the original 94+ datasets in the `original/` directory via Python scripts in `scripts/`. See the root README for details on data provenance and regeneration.
 
 ## Contributing
 

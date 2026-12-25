@@ -91,7 +91,7 @@ export default function MethodsPage() {
               </li>
             </ol>
             <p>
-              This process curated 95 datasets from an initial scan of 120+ candidates. The 25
+              This process curated 94 datasets from an initial scan of about 120 candidates. The 25
               excluded datasets failed licence compatibility (8), metadata completeness (9), or were
               microdata-only (8).
             </p>
