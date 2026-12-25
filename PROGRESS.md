@@ -7,7 +7,6 @@ Working memory for the hourly dataset-discovery task. There's no dedicated "code
 - SA school locations (Dept for Education)
 - SA suburb/council reference data (ABS ASGS, SA LGAs)
 - SA expiation notices (SAPOL)
-- SA Police use-of-force / oversight (documented as a genuine gap, not fabricated)
 - Analysis module: school zone speed limits × expiation notice volume
 
 ## Candidate public-service domains not yet explored

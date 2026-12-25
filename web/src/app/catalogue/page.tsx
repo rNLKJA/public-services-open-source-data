@@ -4,7 +4,7 @@ import { getCatalogueData } from '@/lib/catalogue';
 export const metadata = {
   title: 'Catalogue - SA & AU Open Data Atlas',
   description:
-    'Browse 95+ curated South Australian and Australian government datasets by domain, licence and temporal coverage.',
+    'Browse 94+ curated South Australian and Australian government datasets by domain, licence and temporal coverage.',
 };
 
 export default function CataloguePage() {

@@ -3,7 +3,7 @@ import { Database, FileText, Shield, Globe } from 'lucide-react';
 export const metadata = {
   title: 'About - SA & AU Open Data Atlas',
   description:
-    'Learn about the SA & AU Open Data Atlas: a personal data curation project documenting 95+ open government datasets.',
+    'Learn about the SA & AU Open Data Atlas: a personal data curation project documenting 94+ open government datasets.',
 };
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
               What This Is
             </h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-              The SA & AU Open Data Atlas is a curated collection of 95+ open South Australian and
+              The SA & AU Open Data Atlas is a curated collection of 94+ open South Australian and
               Australian government datasets for public-service research, policy analysis and civic
               tools. Every dataset in the catalogue traces back to an official government source
               with licence, retrieval date and field definitions documented.
@@ -39,7 +39,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <FeatureBox
                 icon={<Database className="h-6 w-6" />}
-                title="95+ Datasets"
+                title="94+ Datasets"
                 description="Spanning education, health, justice, infrastructure, environment, social services, planning, economy, demographics and governance"
               />
               <FeatureBox

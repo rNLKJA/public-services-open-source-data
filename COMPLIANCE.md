@@ -30,7 +30,6 @@ The one dataset here with row-level (not pre-aggregated) records is `sa-expiatio
 
 ## Known gaps (documented, not hidden)
 
-- **SA Police use-of-force data**: no genuine open dataset exists as of July 2026. See `datasets/sa-police-oversight-gap/README.md` for what was searched and the nearest available proxy.
 - **ACARA My School / Australian Schools List**: excluded due to restrictive licensing (non-commercial, no public redistribution).
 - **Bulk raw file mirrors**: some source files are only offered as zipped Shapefile/CSV archives on domains this working environment's network policy blocks for direct download. Where that applies, the dataset's README documents the exact source URL and a fetch script instead of a stale or partial mirror, and — where the source also exposes a queryable API (as SA Police's expiation data does) — that live method instead. This is disclosed per-dataset rather than silently worked around.
 

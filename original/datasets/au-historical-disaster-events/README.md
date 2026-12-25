@@ -57,5 +57,5 @@ No row identifies an individual by name or address. The `author` field is popula
 
 ## What this run did not pursue further
 
-- **A genuine SA SEMC/SAFECOM declared-emergency register** — confirmed not to exist as open data this run (narrative-only mentions in annual-report PDFs; no dataset). This remains a documented gap, same treatment as `sa-police-oversight-gap`.
+- **A genuine SA SEMC/SAFECOM declared-emergency register** — confirmed not to exist as open data this run (narrative-only mentions in annual-report PDFs; no dataset). This remains a documented gap.
 - **A more current disaster-event timeline** — the AIDR (Australian Institute for Disaster Resilience) "Disaster Mapper" was noted in search results as a possible successor to the Knowledge Hub with more recent coverage, but confirming its licence and data format was out of scope for this run's modest search budget; worth checking in a future pass if this domain is revisited.

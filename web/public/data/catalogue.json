@@ -1,6 +1,6 @@
 {
   "generated": "2026-10-10",
-  "dataset_count": 95,
+  "dataset_count": 94,
   "datasets": [
     {
       "id": "au-alcohol-other-drug-treatment-services",
@@ -183,11 +183,11 @@
     {
       "id": "au-historical-disaster-events",
       "name": "Au Historical Disaster Events",
-      "domains": ["justice", "infrastructure", "environment", "demographics"],
+      "domains": ["infrastructure", "environment", "demographics"],
       "licence": "** [Creative Commons Attribution 3.0 Australia](http://creativecommons.org/licenses/by/3.0/au/) (CC BY 3.0 AU) \u2014 confirmed directly via `data.gov.au`'s own CKAN `package_show` API: `license_id: cc-by`, `license_title: Creative Commons Attribution 3.0 Australia`, `license_url: http://creativecommons.org/licenses/by/3.0/au/`.",
       "temporal_coverage": "1939-2026",
       "file_count": 0,
-      "size_bytes": 13629,
+      "size_bytes": 13584,
       "readme_path": "/original/datasets/au-historical-disaster-events/README.md"
     },
     {
@@ -660,7 +660,7 @@
       "licence": "** [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0) (CC BY 4.0) \u2014 confirmed directly via each CKAN package record (`license_id: cc-by`, `license_url: http://creativecommons.org/licenses/by/4.0`)",
       "temporal_coverage": "2013-2026",
       "file_count": 0,
-      "size_bytes": 10159,
+      "size_bytes": 9938,
       "readme_path": "/original/datasets/sa-icac-corruption-oversight-statistics/README.md"
     },
     {
@@ -811,16 +811,6 @@
       "file_count": 0,
       "size_bytes": 8410,
       "readme_path": "/original/datasets/sa-planning-zones/README.md"
-    },
-    {
-      "id": "sa-police-oversight-gap",
-      "name": "Sa Police Oversight Gap",
-      "domains": ["justice", "economy"],
-      "licence": "Unknown",
-      "temporal_coverage": "2016-2026",
-      "file_count": 0,
-      "size_bytes": 2589,
-      "readme_path": "/original/datasets/sa-police-oversight-gap/README.md"
     },
     {
       "id": "sa-population-projections",
