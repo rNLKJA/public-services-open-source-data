@@ -4,7 +4,7 @@ Thank you for your interest in contributing to this catalogue. This guide outlin
 
 ## Dataset Proposal Process
 
-We welcome proposals for new datasets that meet our [curation criteria](../decisions/DR-001-curation-criteria.md). Before proposing a dataset, please check:
+We welcome proposals for new datasets that meet our [curation criteria](decisions/DR-001-curation-criteria.md). Before proposing a dataset, please check:
 
 1. **Is it already in the catalogue?** Search the [catalogue page](https://sa-au-open-data.vercel.app/catalogue) first
 2. **Does it meet all four criteria?** (see below)
@@ -139,8 +139,8 @@ If all checks pass, the dataset is integrated into the catalogue. If any check f
 ## Questions?
 
 - **Technical questions:** Open a [GitHub issue](https://github.com/rNLKJA/public-services-open-source-data/issues)
-- **Licence questions:** See [DR-002: Licence Compatibility](../decisions/DR-002-licence-compatibility.md)
-- **Privacy questions:** See [DR-003: Aggregation and Privacy](../decisions/DR-003-aggregation-privacy.md)
+- **Licence questions:** See [DR-002: Licence Compatibility](decisions/DR-002-licence-compatibility.md)
+- **Privacy questions:** See [DR-003: Aggregation and Privacy](decisions/DR-003-aggregation-privacy.md)
 
 ## Code of Conduct
 
