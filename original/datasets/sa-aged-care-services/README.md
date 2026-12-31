@@ -53,7 +53,7 @@ Use **`data/aged_care_services_sa.csv`** (414 rows, one row per service) — rea
 
 ## Note on the domain's original framing
 
-This repository's candidate-domain list described this domain as "seniors card usage, community visitor scheme and aged-care-assessment service statistics." Searches this run (data.sa.gov.au CKAN queries for seniors card, ageing well, community visitor scheme, aged care assessment) turned up no genuine current dataset matching that literal framing:
+This domain was first described as "seniors card usage, community visitor scheme and aged-care-assessment service statistics." Searches this run (data.sa.gov.au CKAN queries for seniors card, ageing well, community visitor scheme, aged care assessment) turned up no genuine current dataset matching that literal framing:
 
 - SA Health's own `seniors-card` dataset on data.sa.gov.au is a stale 2013 Seniors Card *Discount Directory* (a business-discount listing, last touched 2016) — not usage/holder statistics.
 - No SA Community Visitor Scheme statistics or aged-care-assessment (ACAT) service-volume statistics were found published as open data anywhere on data.sa.gov.au.

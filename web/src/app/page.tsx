@@ -11,7 +11,7 @@ export default function Home() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-federal-blue/10 dark:bg-federal-blue/20 text-federal-blue text-sm font-medium mb-6">
               <Database className="h-4 w-4" />
-              95+ Government Datasets
+              94+ Government Datasets
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900 dark:text-slate-100 mb-6">
               SA & AU Open Data Atlas
@@ -74,7 +74,7 @@ export default function Home() {
             <FeatureCard
               icon={<Database className="h-6 w-6" />}
               title="Diverse Domains"
-              description="95+ datasets across health, justice, education, infrastructure, environment and more"
+              description="94+ datasets across health, justice, education, infrastructure, environment and more"
             />
             <FeatureCard
               icon={<Download className="h-6 w-6" />}

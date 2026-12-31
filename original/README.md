@@ -1,16 +1,16 @@
 # Original Data Catalogue
 
-This directory contains the original curated collection of 95+ South Australian and Australian government datasets, preserved exactly as collected and documented.
+This directory contains the original curated collection of 94+ South Australian and Australian government datasets, preserved exactly as collected and documented.
 
 ## Structure
 
-- **`datasets/`** — 95+ dataset folders, each containing:
+- **`datasets/`** — 94+ dataset folders, each containing:
   - Raw data files (CSV, Excel, GeoJSON)
   - `README.md` with source, licence, retrieval date, field definitions, coverage period and known issues
   - `PROVENANCE.md` tracing the data lineage back to official government sources
 - **`analysis-ready/`** — Worked examples joining multiple datasets for specific research questions
 - **`scripts/`** — Small query helpers for live government APIs referenced in the datasets
-- **`CATALOGUE.md`** — Full listing of all 95+ datasets with descriptions
+- **`CATALOGUE.md`** — Full listing of all 94+ datasets with descriptions
 
 ## How to Use
 

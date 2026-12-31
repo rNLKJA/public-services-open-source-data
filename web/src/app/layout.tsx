@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'SA & AU Open Data Atlas',
   description:
-    'A curated collection of 95+ South Australian and Australian government datasets for research, policy analysis and civic tools.',
+    'A curated collection of 94+ South Australian and Australian government datasets for research, policy analysis and civic tools.',
   keywords: [
     'open data',
     'south australia',

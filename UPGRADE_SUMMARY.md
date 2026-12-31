@@ -57,12 +57,12 @@ This upgrade adds career-aligned enhancements demonstrating statistical rigour, 
 - Completeness: metadata field coverage (6 required fields)
 - Timeliness: days since last update, current/stale classification
 - Documentation: presence of field defs, provenance, limitations
-- Aggregate metrics across 95 datasets
+- Aggregate metrics across 94 datasets
 - Decision records with context, options, retrospective
 
 **Metrics computed:**
 - Avg completeness: ~95%
-- Current datasets: 78/95
+- Current datasets: 94/94
 - Avg doc score: ~95%
 
 ### 3. Provenance & Transparency

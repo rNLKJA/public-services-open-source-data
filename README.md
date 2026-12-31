@@ -1,6 +1,6 @@
 # SA & AU Open Data Atlas
 
-A curated collection of 95+ open South Australian and Australian government datasets for public-service research, policy analysis and civic tools. Every dataset traces back to an official government source with licence, retrieval date and field definitions documented.
+A curated collection of 94+ open South Australian and Australian government datasets for public-service research, policy analysis and civic tools. Every dataset traces back to an official government source with licence, retrieval date and field definitions documented.
 
 🌐 **Live Demo:** https://sa-au-open-data.vercel.app  
 📽️ **Platform Tour:** https://sa-au-open-data.vercel.app/tour
@@ -13,7 +13,7 @@ A curated collection of 95+ open South Australian and Australian government data
 
 | Feature | Description |
 |---------|-------------|
-| ![Catalogue Browser](docs/showcase/03-catalogue.png) | **Catalogue Browser** - Browse 95+ datasets by domain, filter by licence and recency |
+| ![Catalogue Browser](docs/showcase/03-catalogue.png) | **Catalogue Browser** - Browse 94+ datasets by domain, filter by licence and recency |
 | ![Analysis Gallery](docs/showcase/04-analyses.png) | **Analysis Gallery** - 6 hero visualizations with statistical rigour and uncertainty quantification |
 | ![Provenance Graph](docs/showcase/05-provenance.png) | **Provenance Graph** - Data lineage showing how datasets are joined and transformed |
 | ![Methods Documentation](docs/showcase/06-methods.png) | **Methods Documentation** - Complete methodology, assumptions, and decision records |
@@ -37,7 +37,7 @@ Visit the [**Platform Tour**](https://sa-au-open-data.vercel.app/tour) for video
 
 This repository contains:
 
-- **95+ Government Datasets** across 10 domains (health, justice, education, infrastructure, environment, social services, planning, economy, demographics, governance)
+- **94+ Government Datasets** across 10 domains (health, justice, education, infrastructure, environment, social services, planning, economy, demographics, governance)
 - **Complete Documentation** for every dataset (source, licence, retrieval date, field definitions, coverage period, known issues)
 - **Provenance Tracking** with PROVENANCE.md files documenting data lineage
 - **Interactive Web Catalogue** built with Next.js for browsing and searching datasets
@@ -47,7 +47,7 @@ This repository contains:
 ```
 public-services-open-source-data/
 ├── original/                  # The original dataset catalogue
-│   ├── datasets/             # 95+ curated datasets with documentation
+│   ├── datasets/             # 94+ curated datasets with documentation
 │   ├── analysis-ready/       # Pre-processed datasets for specific analyses
 │   └── CATALOGUE.md          # Overview of the catalogue
 ├── scripts/                   # Data processing scripts

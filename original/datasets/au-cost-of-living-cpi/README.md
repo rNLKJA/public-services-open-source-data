@@ -11,7 +11,7 @@
 
 ## What it is
 
-Cost of living and consumer price index was the next unchecked candidate domain in `PROGRESS.md`. The domain description specifically named two ABS series: the Consumer Price Index (CPI) and the Selected Living Cost Indexes (SLCI). Both were checked directly this run:
+Cost of living and consumer price index was the next candidate domain to check. The domain description specifically named two ABS series: the Consumer Price Index (CPI) and the Selected Living Cost Indexes (SLCI). Both were checked directly this run:
 
 - **CPI** genuinely publishes a per-capital-city breakdown (Adelaide is one of the 8 cities index-published every month), all the way down to individual expenditure-class items (e.g. "Bread", "Automotive fuel", "Rents", "Electricity") — a strong fit for "Adelaide/South Australia breakdown". This is what's mirrored here.
 - **SLCI** was checked and found *not* to fit: it breaks living-cost movement down by household type (Employee, Age pensioner, Other government transfer recipient, Self-funded retiree, and the combined Pensioner and Beneficiary index) but publishes only a single national figure per household type — no state or capital-city split exists in the source at all (confirmed directly from its own data-download table list: `Table 1. All groups, index numbers and percentage changes, by household type`, `Table 2. Commodity groups...by household type`, `Table 3. Gross insurance, mortgage interest and consumer credit...by household type` — none carry a geography dimension). SLCI is therefore excluded from this dataset rather than force-fitted; if a future run wants the national household-type series for context, it would need its own un-broken-out dataset entry.

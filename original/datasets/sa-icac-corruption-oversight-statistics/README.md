@@ -63,6 +63,5 @@ All in [`data/`](data/), one CSV per source table, long/tidy format:
 
 ## Related
 
-- [`sa-police-oversight-gap`](../sa-police-oversight-gap/README.md) — documents where SA Police use-of-force reporting itself (as opposed to ICAC/PCD Act complaint-and-oversight data) is, and isn't, publicly available.
 - [`sa-courts-at-a-glance`](../sa-courts-at-a-glance/README.md) — general SA court workload statistics, not integrity-specific.
 - [`au-criminal-courts-sentencing-outcomes`](../au-criminal-courts-sentencing-outcomes/README.md) — what happens after a matter reaches a criminal court, nationally with an SA breakdown.
