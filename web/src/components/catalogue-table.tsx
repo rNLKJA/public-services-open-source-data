@@ -146,7 +146,7 @@ export function CatalogueTable({ datasets }: CatalogueTableProps) {
 
 function DatasetRow({ dataset }: { dataset: Dataset }) {
   const licenceBadge = getLicenceBadge(dataset.licence);
-  const githubUrl = `https://github.com/rNLKJA/public-services-open-source-data/tree/main/original/datasets/${dataset.id}`;
+  const githubUrl = `https://github.com/rNLKJA/public-services-open-source-data/tree/master/original/datasets/${dataset.id}`;
 
   return (
     <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">

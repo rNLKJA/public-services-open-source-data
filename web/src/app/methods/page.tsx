@@ -243,7 +243,7 @@ export default function MethodsPage() {
                     Status: AI client library complete; UI components and evaluation harness
                     pending. See{' '}
                     <a
-                      href="https://github.com/rNLKJA/public-services-open-source-data/blob/main/docs/ROADMAP.md"
+                      href="https://github.com/rNLKJA/public-services-open-source-data/blob/master/docs/ROADMAP.md"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-federal-blue hover:underline"
@@ -311,7 +311,7 @@ export default function MethodsPage() {
                 <strong>Contribution workflow</strong> — accept dataset proposals via GitHub issues
                 with a structured template (see{' '}
                 <a
-                  href="https://github.com/rNLKJA/public-services-open-source-data/blob/main/docs/CONTRIBUTING.md"
+                  href="https://github.com/rNLKJA/public-services-open-source-data/blob/master/docs/CONTRIBUTING.md"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-federal-blue hover:underline"
@@ -377,7 +377,7 @@ function DecisionRecordCard({
 }) {
   return (
     <Link
-      href={`https://github.com/rNLKJA/public-services-open-source-data/blob/main/docs/decisions/DR-${number}-${slug}.md`}
+      href={`https://github.com/rNLKJA/public-services-open-source-data/blob/master/docs/decisions/DR-${number}-${slug}.md`}
       target="_blank"
       rel="noopener noreferrer"
       className="block p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:border-federal-blue dark:hover:border-federal-blue transition-colors"
