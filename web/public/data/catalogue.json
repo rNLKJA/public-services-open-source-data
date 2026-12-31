@@ -19,7 +19,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0). Confirmed directly from the Productivity Commission's own copyright page: *\"The copyright work is licensed under a Creative Commons Attribution 4.0 International licence, with the exception of the Commonwealth Coat of Arms, the Productivity Commission logo, and content supplied by third parties.\"* \u2014 [pc.gov.au/copyright](https://www.pc.gov.au/copyright/). None of the exceptions apply to this tabular data.",
       "temporal_coverage": "2015-2026",
       "file_count": 0,
-      "size_bytes": 14742,
+      "size_bytes": 14718,
       "readme_path": "/original/datasets/au-ambulance-services-performance/README.md"
     },
     {
@@ -49,7 +49,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0). Confirmed directly from the Productivity Commission's own copyright page: *\"The Commonwealth owns the copyright in all material produced by this agency. The copyright work is licensed under a Creative Commons Attribution 4.0 International licence, with the exception of the Commonwealth Coat of Arms, the Productivity Commission logo, and content supplied by third parties.\"* \u2014 [pc.gov.au/copyright](https://www.pc.gov.au/copyright/). None of the exceptions apply to this tabular data.",
       "temporal_coverage": "2007-2026",
       "file_count": 0,
-      "size_bytes": 15683,
+      "size_bytes": 15651,
       "readme_path": "/original/datasets/au-child-protection-services/README.md"
     },
     {
@@ -69,7 +69,7 @@
       "licence": "** Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU) \u2014 confirmed directly from each dataset's own JSON-LD metadata on its data.gov.au page: `\"schema:license\": \"http://creativecommons.org/licenses/by/3.0/au/\"` for both datasets.",
       "temporal_coverage": "1995-2026",
       "file_count": 0,
-      "size_bytes": 13183,
+      "size_bytes": 13167,
       "readme_path": "/original/datasets/au-consumer-credit-licensing/README.md"
     },
     {
@@ -89,7 +89,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0) \u2014 confirmed directly from ABS's own [copyright page](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer), quoted verbatim below",
       "temporal_coverage": "2017-2026",
       "file_count": 0,
-      "size_bytes": 15600,
+      "size_bytes": 15582,
       "readme_path": "/original/datasets/au-cost-of-living-cpi/README.md"
     },
     {
@@ -129,7 +129,7 @@
       "licence": "** [Creative Commons Attribution 2.5 Australia](http://creativecommons.org/licenses/by/2.5/au/) (CC BY 2.5 AU) \u2014 confirmed directly via `data.gov.au`'s own CKAN `package_show` API: `license_id: cc-by-2.5`, `license_title: Creative Commons Attribution 2.5 Australia`, `license_url: http://creativecommons.org/licenses/by/2.5/au/`. Note: CKAN's own `isopen` flag on this package reads `false` \u2014 this appears to be a metadata-registry quirk (CKAN's built-in license list doesn't recognise the exact `cc-by-2.5` identifier string as machine-checkable \"open\") rather than a real restriction; the license title and URL are an unambiguous standard Creative Commons Attribution licence, same family as the CC BY 3.0/4.0 licences used elsewhere in this repository, just an older version/jurisdiction pairing.",
       "temporal_coverage": "2015-2026",
       "file_count": 0,
-      "size_bytes": 13619,
+      "size_bytes": 13594,
       "readme_path": "/original/datasets/au-disaster-recovery-payments-by-lga/README.md"
     },
     {
@@ -187,7 +187,7 @@
       "licence": "** [Creative Commons Attribution 3.0 Australia](http://creativecommons.org/licenses/by/3.0/au/) (CC BY 3.0 AU) \u2014 confirmed directly via `data.gov.au`'s own CKAN `package_show` API: `license_id: cc-by`, `license_title: Creative Commons Attribution 3.0 Australia`, `license_url: http://creativecommons.org/licenses/by/3.0/au/`.",
       "temporal_coverage": "1939-2026",
       "file_count": 0,
-      "size_bytes": 13584,
+      "size_bytes": 13567,
       "readme_path": "/original/datasets/au-historical-disaster-events/README.md"
     },
     {
@@ -225,7 +225,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0). Confirmed directly on the ABS's own copyright page (`abs.gov.au/copyright`, fetched this run): *\"All material presented on this website is provided under a Creative Commons Attribution 4.0 International licence, with the exception of: the Commonwealth Coat of Arms, the ABS logo, material protected by a trade mark, unit record data (microdata), content supplied by third parties.\"* This is ABS's own experimental statistics publication, not third-party or microdata content, so the site-wide CC BY 4.0 statement applies.",
       "temporal_coverage": "2013-2026",
       "file_count": 0,
-      "size_bytes": 19863,
+      "size_bytes": 19839,
       "readme_path": "/original/datasets/au-legal-assistance-services/README.md"
     },
     {
@@ -285,7 +285,7 @@
       "licence": "** Creative Commons Attribution 4.0 International. Quoted verbatim from ABS's site-wide copyright/licence page (`abs.gov.au/website-privacy-copyright-and-disclaimer`, fetched 10 July 2026): *\"\u00a9 Commonwealth of Australia... All material presented on this website is provided under a Creative Commons Attribution 4.0 International licence\"*, with named exceptions (Commonwealth Coat of Arms, ABS logo, trademark-protected material, unit record microdata, third-party content, named sub-brands) that don't apply to this table workbook. Each downloaded workbook also carries its own \"\u00a9 Commonwealth of Australia\" footer.",
       "temporal_coverage": "2009-2026",
       "file_count": 0,
-      "size_bytes": 16243,
+      "size_bytes": 16226,
       "readme_path": "/original/datasets/au-personal-fraud-survey/README.md"
     },
     {
@@ -393,7 +393,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0). Confirmed directly on the dataset's own data.gov.au catalogue entry: `Licence: Creative Commons Attribution 4.0 International`, `license_id: cc-by-4.0`, `license_url: http://creativecommons.org/licenses/by/4.0` (via the CKAN API, `package_search` for this exact dataset name). This is distinct from \u2014 and takes precedence over \u2014 dva.gov.au's site-wide copyright footer (*\"Copyright \u00a9 Commonwealth of Australia 2022. You may download, display, print and reproduce this material in unaltered form only... for your personal, non-commercial... use\"*), which governs general website content (news, guidance pages). The dataset-level CC BY 4.0 declaration is DVA's own explicit open-data licence for this specific statistical release, submitted by DVA to the national catalogue \u2014 the same two-tier arrangement (restrictive general site copyright vs. an open licence on the specific catalogued dataset) already relied on for other datasets in this repository, e.g. `au-work-health-safety-jurisdictional-comparison` and `au-tourism-satellite-account`.",
       "temporal_coverage": "2007-2026",
       "file_count": 0,
-      "size_bytes": 13069,
+      "size_bytes": 13036,
       "readme_path": "/original/datasets/au-veteran-population-by-lga/README.md"
     },
     {
@@ -413,7 +413,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0). Confirmed two ways: (1) the dataset's own page states directly \u2014 *\"Publicly available data? Public data can be freely used under a Creative Commons Attribution 4.0 International License. Yes \u2013 see Resources\"*; (2) Safe Work Australia's site-wide copyright page states \u2014 *\"All material on our website is under a Creative Commons Attribution 4.0 International Licence (CC BY 4.0), except for: the Safe Work Australia logo, other logos produced by Safe Work Australia, any images and photographs, any videos and audio recordings, content supplied by third parties, any content protected by a trademark, publications on our website that have their own copyright permissions, such as the model Codes of Practice.\"* Neither exception applies to this tabular data. \u2014 [safeworkaustralia.gov.au/copyright](https://www.safeworkaustralia.gov.au/copyright)",
       "temporal_coverage": "2007-2026",
       "file_count": 0,
-      "size_bytes": 15111,
+      "size_bytes": 15090,
       "readme_path": "/original/datasets/au-work-health-safety-jurisdictional-comparison/README.md"
     },
     {
@@ -453,7 +453,7 @@
       "licence": "** [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0) (CC BY 4.0) \u2014 confirmed via the data.gov.au CKAN API record (`license_id: cc-by-4.0`)",
       "temporal_coverage": "1997-2026",
       "file_count": 0,
-      "size_bytes": 7209,
+      "size_bytes": 7179,
       "readme_path": "/original/datasets/sa-aged-care-services/README.md"
     },
     {
@@ -570,7 +570,7 @@
       "licence": "** [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0) (CC BY 4.0) for both \u2014 confirmed via each dataset's CKAN API record (`license_id: cc-by`, `license_title: Creative Commons Attribution`, `license_url: http://creativecommons.org/licenses/by/4.0`)",
       "temporal_coverage": "2012-2026",
       "file_count": 0,
-      "size_bytes": 7227,
+      "size_bytes": 7183,
       "readme_path": "/original/datasets/sa-emergency-services-volunteers/README.md"
     },
     {
@@ -719,7 +719,7 @@
       "licence": "** [Creative Commons Attribution 4.0](http://creativecommons.org/licenses/by/4.0) (CC BY 4.0) \u2014 CKAN's `license_id: cc-by` field, independently confirmed by a `CC_BY.txt` file bundled inside both archives themselves (see \"Licence note\" below)",
       "temporal_coverage": "1972-2026",
       "file_count": 0,
-      "size_bytes": 13767,
+      "size_bytes": 13652,
       "readme_path": "/original/datasets/sa-marine-park-zoning/README.md"
     },
     {
@@ -729,7 +729,7 @@
       "licence": "** Creative Commons Attribution (CC BY). Confirmed directly via the dataset's CKAN API record (`package_show?id=mental-health-data`): `license_id: cc-by`, `license_url: http://creativecommons.org/licenses/by/4.0`.",
       "temporal_coverage": "2013-2026",
       "file_count": 0,
-      "size_bytes": 10643,
+      "size_bytes": 10615,
       "readme_path": "/original/datasets/sa-mental-health-services/README.md"
     },
     {
@@ -739,7 +739,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0) \u2014 confirmed both via the dataset's CKAN API record (`license_id: cc-by`, `license_url: http://creativecommons.org/licenses/by/4.0`) and directly on the live dataset page, which states: *\"This Government of South Australia website is licensed under a Creative Commons Attribution 4.0 License.\"*",
       "temporal_coverage": "2014-2026",
       "file_count": 0,
-      "size_bytes": 16090,
+      "size_bytes": 16077,
       "readme_path": "/original/datasets/sa-metro-median-house-sales/README.md"
     },
     {
@@ -789,7 +789,7 @@
       "licence": "** [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0) (CC BY, `license_id: cc-by`) \u2014 confirmed directly via the CKAN API for both packages",
       "temporal_coverage": "1994-2026",
       "file_count": 0,
-      "size_bytes": 13465,
+      "size_bytes": 13454,
       "readme_path": "/original/datasets/sa-occupational-licences/README.md"
     },
     {
@@ -849,7 +849,7 @@
       "licence": "** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0) (CC BY 4.0) \u2014 confirmed directly from the report's own cover page: *\"This work is licensed under a Creative Commons Attribution 4.0 International License\"*, with the CC BY icon. (A secondary web summary of this same report elsewhere had described the licence as CC BY-NC-SA; that turned out to be inaccurate \u2014 the PDF's own cover page is unambiguous and is treated as authoritative here.)",
       "temporal_coverage": "1971-2026",
       "file_count": 0,
-      "size_bytes": 7871,
+      "size_bytes": 7852,
       "readme_path": "/original/datasets/sa-public-library-statistics/README.md"
     },
     {
@@ -868,7 +868,7 @@
       "licence": "** Creative Commons Attribution 4.0 International (CC BY 4.0) for all 37 included agencies \u2014 confirmed directly via the live CKAN API's `license_id: cc-by` field for every package (see `data/agency-index.csv`, `licence` column). Attribution: \"Contains data from [agency name], \u00a9 Government of South Australia, licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0).\"",
       "temporal_coverage": "2011-2026",
       "file_count": 0,
-      "size_bytes": 9835,
+      "size_bytes": 9807,
       "readme_path": "/original/datasets/sa-public-sector-executive-employment/README.md"
     },
     {
@@ -888,7 +888,7 @@
       "licence": "** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0) (CC BY 4.0) \u2014 confirmed directly from the CKAN package record's `license_id: cc-by` / `license_url: http://creativecommons.org/licenses/by/4.0`.",
       "temporal_coverage": "1997-2026",
       "file_count": 0,
-      "size_bytes": 6913,
+      "size_bytes": 6892,
       "readme_path": "/original/datasets/sa-retirement-villages-register/README.md"
     },
     {
@@ -908,7 +908,7 @@
       "licence": "** [Creative Commons Attribution 4.0 International](http://creativecommons.org/licenses/by/4.0) (CC BY 4.0) \u2014 confirmed directly via the CKAN `package_show` API for all three editions (`license_id: cc-by`, `license_title: Creative Commons Attribution`, `license_url: http://creativecommons.org/licenses/by/4.0`).",
       "temporal_coverage": "2016-2026",
       "file_count": 0,
-      "size_bytes": 17082,
+      "size_bytes": 17041,
       "readme_path": "/original/datasets/sa-sacat-case-statistics/README.md"
     },
     {

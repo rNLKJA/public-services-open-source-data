@@ -10,7 +10,7 @@
 
 No genuine SA-specific dataset exists for this domain. Checked directly rather than assumed:
 
-- **Defence SA** (the SA government office covering defence and veterans matters) publishes 10 datasets on data.sa.gov.au (checked via the CKAN `organization_show` API directly) — every one is the standard whole-of-government annual-report disclosure template (WHS, whistleblowers, public complaints, fraud detection, executives, contractors, consultants) already documented repeatedly elsewhere in this repo's run log for other agencies. None covers veteran population or support-service usage.
+- **Defence SA** (the SA government office covering defence and veterans matters) publishes 10 datasets on data.sa.gov.au (checked via the CKAN `organization_show` API directly) — every one is the standard whole-of-government annual-report disclosure template (WHS, whistleblowers, public complaints, fraud detection, executives, contractors, consultants) already seen in earlier checks of other agencies. None covers veteran population or support-service usage.
 - A data.sa.gov.au keyword search for "veteran" (`package_search?q=veteran`, 318 hits scanned) surfaces only historical/archival material — WWI-era oral history interviews and photograph collections — plus SA Health's "Veterans' Health Advisory Council" annual report data (2017-18 and 2018-19 governance disclosure, not population or service-usage statistics).
 - **Office for Veterans' Support SA**, the SA government's dedicated veterans-affairs office, has no dataset presence on data.sa.gov.au at all.
 

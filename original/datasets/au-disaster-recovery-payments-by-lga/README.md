@@ -69,7 +69,7 @@ Dollar fields (`dollars_granted`, `dollars_paid`): `$` signs and thousands separ
 
 ## A note on data.sa.gov.au's API path
 
-This run, `data.sa.gov.au`'s CKAN API was found at `https://data.sa.gov.au/data/api/3/action/...` rather than the `https://data.sa.gov.au/api/3/action/...` path used in every prior run's notes in `PROGRESS.md` — the portal appears to have moved its dataset catalogue under a `/data/` path (the bare root now serves a Drupal 10 site, not the CKAN catalogue). The CKAN API itself is otherwise unchanged and fully reachable; this is noted here in case it affects future runs' scripted queries.
+This run, `data.sa.gov.au`'s CKAN API was found at `https://data.sa.gov.au/data/api/3/action/...` rather than the `https://data.sa.gov.au/api/3/action/...` path used in every prior run — the portal appears to have moved its dataset catalogue under a `/data/` path (the bare root now serves a Drupal 10 site, not the CKAN catalogue). The CKAN API itself is otherwise unchanged and fully reachable; this is noted here in case it affects future runs' scripted queries.
 
 ## What this run did not pursue further
 
