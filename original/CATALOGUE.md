@@ -105,11 +105,11 @@ Every dataset here traces back to an official government source, with its licenc
 
 ## Licence
 
-All redistributed government data is Creative Commons Attribution 4.0 International (CC BY 4.0) unless a dataset's own README says otherwise. See [`LICENSE-DATA.md`](LICENSE-DATA.md) for the exact attribution required per source, and what's deliberately excluded.
+All redistributed government data is Creative Commons Attribution 4.0 International (CC BY 4.0) unless a dataset's own README says otherwise. See [`LICENSE-DATA.md`](../LICENSE-DATA.md) for the exact attribution required per source, and what's deliberately excluded.
 
 ## Compliance
 
-See [`COMPLIANCE.md`](COMPLIANCE.md) for the privacy, licensing and FAIR-principles reasoning behind how this repository is built and maintained.
+See [`COMPLIANCE.md`](../COMPLIANCE.md) for the privacy, licensing and FAIR-principles reasoning behind how this repository is built and maintained.
 
 ## Status
 
