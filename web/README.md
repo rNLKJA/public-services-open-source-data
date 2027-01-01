@@ -12,7 +12,7 @@ A modern, searchable catalogue browser for South Australian and Australian gover
 - **Civic Design Language**: Federal blue and SA red colour palette with tabular typography
 - **Accessibility**: WCAG-compliant with keyboard navigation and screen reader support
 
-### Career-Aligned Enhancements
+### Quality & Methods
 
 #### Data Governance & Quality
 
@@ -94,6 +94,6 @@ To propose a new dataset for inclusion in the catalogue, see the [contribution g
 
 This is a personal data curation project showcasing South Australian and Australian government open data resources. The catalogue aggregates datasets from data.sa.gov.au, data.gov.au, and other civic data portals.
 
-**Career positioning:** This project demonstrates statistical rigour (confidence intervals, effect sizes, reproducibility), GenAI governance (BYOK, audit trails, transparency), and data quality practices aligned with roles in statistical analysis, ML engineering, and algorithm development.
+The project also demonstrates statistical rigour (confidence intervals, effect sizes, reproducibility), data quality practices, and a governance design for its planned AI features (BYOK, audit trails, transparency).
 
 For methodology, see the [Methods page](https://sa-au-open-data.vercel.app/methods) or the [About page](https://sa-au-open-data.vercel.app/about).
