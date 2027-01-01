@@ -1,19 +1,14 @@
-import { wilsonInterval, cohensD, formatCI } from '@/lib/stats/confidence-intervals';
+import { wilsonInterval, meanInterval, cohensD, formatCI } from '@/lib/stats/confidence-intervals';
 import { BarChart3, TrendingUp, AlertTriangle } from 'lucide-react';
 
 export default function AnalysesPage() {
   // Demo analysis 1: Crime rates by LGA (synthetic data for illustration)
   const crimeAnalysis = {
-    lga1: { name: 'Adelaide', offences: 2847, population: 25403, rate: 112.05 },
-    lga2: { name: 'Port Adelaide Enfield', offences: 3521, population: 119263, rate: 29.52 },
+    adelaide: ratePerThousand(2847, 25403), // Offences, population
+    portAdelaideEnfield: ratePerThousand(3521, 119263),
     n: 70, // SA LGAs
   };
-
-  const adelaideCI = wilsonInterval(
-    crimeAnalysis.lga1.offences,
-    crimeAnalysis.lga1.offences + 5000
-  );
-  const paeCI = wilsonInterval(crimeAnalysis.lga2.offences, crimeAnalysis.lga2.offences + 10000);
+  const rateRatio = crimeAnalysis.adelaide.rate / crimeAnalysis.portAdelaideEnfield.rate;
 
   // Demo analysis 2: Health service wait times (synthetic)
   const edAnalysis = {
@@ -21,12 +16,20 @@ export default function AnalysesPage() {
     total: 10000,
     proportionCI: wilsonInterval(8234, 10000),
   };
+  const edSummary = formatCI(
+    edAnalysis.proportionCI.estimate,
+    edAnalysis.proportionCI.lower,
+    edAnalysis.proportionCI.upper,
+    1,
+    true
+  );
 
   // Demo analysis 3: Effect size comparison
-  const effectDemo = cohensD(
-    [52, 54, 50, 53, 51, 55, 49, 52, 53, 54], // Group A: mean ~52.3
-    [48, 46, 49, 47, 48, 45, 50, 47, 48, 46] // Group B: mean ~47.4
-  );
+  const groupA = [52, 54, 50, 53, 51, 55, 49, 52, 53, 54];
+  const groupB = [48, 46, 49, 47, 48, 45, 50, 47, 48, 46];
+  const meanA = meanInterval(groupA);
+  const meanB = meanInterval(groupB);
+  const effectDemo = cohensD(groupA, groupB);
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -82,8 +85,9 @@ export default function AnalysesPage() {
                 3218.0 Regional Population (ERP by LGA)
               </p>
               <p>
-                <strong>Method:</strong> Compute offence rate per 1,000 population. Wilson score
-                intervals (95% CI) for proportions. Cohen&apos;s d for effect size.
+                <strong>Method:</strong> Compute offence rate per 1,000 population, with a Wilson
+                score interval (95% CI). The ratio of the two rates shows the size of the
+                difference.
               </p>
               <p>
                 <strong>Sample:</strong> n = {crimeAnalysis.n} SA LGAs, year 2023
@@ -93,16 +97,16 @@ export default function AnalysesPage() {
             <div className="space-y-4 mb-6">
               <ResultRow
                 label="Adelaide (CBD)"
-                value={crimeAnalysis.lga1.rate.toFixed(1)}
+                value={crimeAnalysis.adelaide.rate.toFixed(1)}
                 unit="per 1,000 pop"
-                ci={formatCI(adelaideCI.estimate, adelaideCI.lower, adelaideCI.upper, 3, true)}
+                ci={crimeAnalysis.adelaide.ci}
                 interpretation="High-density area with commercial activity"
               />
               <ResultRow
                 label="Port Adelaide Enfield"
-                value={crimeAnalysis.lga2.rate.toFixed(1)}
+                value={crimeAnalysis.portAdelaideEnfield.rate.toFixed(1)}
                 unit="per 1,000 pop"
-                ci={formatCI(paeCI.estimate, paeCI.lower, paeCI.upper, 3, true)}
+                ci={crimeAnalysis.portAdelaideEnfield.ci}
                 interpretation="Larger suburban LGA with mixed residential/industrial"
               />
             </div>
@@ -112,10 +116,13 @@ export default function AnalysesPage() {
                 Interpretation
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                Adelaide CBD shows a higher reported offence rate (112.1 vs 29.5 per 1,000). Effect
-                size: large (d ≈ 2.8, Cohen&apos;s d &gt; 0.8). However, CBD rates are inflated by
-                daytime population (workers, visitors) not captured in ERP. A fairer comparison
-                would use daytime population or restrict to residential offences.
+                Adelaide CBD shows a higher reported offence rate (
+                {crimeAnalysis.adelaide.rate.toFixed(1)} vs{' '}
+                {crimeAnalysis.portAdelaideEnfield.rate.toFixed(1)} per 1,000). It is{' '}
+                {rateRatio.toFixed(1)} times as high, and the two intervals don&apos;t overlap.
+                However, CBD rates are inflated by daytime population (workers, visitors) not
+                captured in ERP. A fairer comparison would use daytime population or restrict to
+                residential offences.
               </p>
             </div>
           </div>
@@ -162,13 +169,7 @@ export default function AnalysesPage() {
                 label="Seen within 4 hours"
                 value={(edAnalysis.proportionCI.estimate * 100).toFixed(1) + '%'}
                 unit={`(${edAnalysis.seen4h.toLocaleString()}/${edAnalysis.total.toLocaleString()})`}
-                ci={formatCI(
-                  edAnalysis.proportionCI.estimate,
-                  edAnalysis.proportionCI.lower,
-                  edAnalysis.proportionCI.upper,
-                  1,
-                  true
-                )}
+                ci={edSummary}
                 interpretation="Exceeds national target of 80%"
               />
             </div>
@@ -178,11 +179,10 @@ export default function AnalysesPage() {
                 Interpretation
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-                82.3% (95% CI: 81.5%–83.2%) of patients were seen within 4 hours in Q2 2024. The
-                confidence interval is narrow due to large sample size (n = 10,000). Performance
-                exceeds the national benchmark of 80%, though this aggregates across triage
-                categories—Category 1 (life-threatening) and Category 5 (non-urgent) have different
-                targets.
+                {edSummary} of patients were seen within 4 hours in Q2 2024. The confidence interval
+                is narrow due to large sample size (n = 10,000). Performance exceeds the national
+                benchmark of 80%, though this aggregates across triage categories—Category 1
+                (life-threatening) and Category 5 (non-urgent) have different targets.
               </p>
               <p className="text-sm text-slate-600 dark:text-slate-400">
                 <strong>Limitation:</strong> Excludes private hospitals; wait times vary by time of
@@ -228,16 +228,16 @@ export default function AnalysesPage() {
             <div className="space-y-4 mb-6">
               <ResultRow
                 label="Group A (control)"
-                value="52.3"
+                value={meanA.estimate.toFixed(1)}
                 unit="mean score"
-                ci="(95% CI: 50.1–54.5)"
+                ci={formatCI(meanA.estimate, meanA.lower, meanA.upper, 1)}
                 interpretation="Baseline performance"
               />
               <ResultRow
                 label="Group B (intervention)"
-                value="47.4"
+                value={meanB.estimate.toFixed(1)}
                 unit="mean score"
-                ci="(95% CI: 45.8–49.0)"
+                ci={formatCI(meanB.estimate, meanB.lower, meanB.upper, 1)}
                 interpretation="Post-intervention"
               />
               <ResultRow
@@ -364,7 +364,7 @@ export default function AnalysesPage() {
               <span className="text-federal-blue mt-1">•</span>
               <span>
                 <strong className="text-slate-900 dark:text-slate-100">Effect sizes:</strong>{' '}
-                Cohen&apos;s d reported alongside comparisons
+                Cohen&apos;s d for two means, the ratio for two rates
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -393,6 +393,12 @@ export default function AnalysesPage() {
       </div>
     </div>
   );
+}
+
+/** Events per 1,000 people, with a Wilson interval on the same scale */
+function ratePerThousand(events: number, population: number): { rate: number; ci: string } {
+  const { estimate, lower, upper } = wilsonInterval(events, population);
+  return { rate: estimate * 1000, ci: formatCI(estimate * 1000, lower * 1000, upper * 1000, 1) };
 }
 
 function ResultRow({

@@ -150,11 +150,12 @@ export default function MethodsPage() {
                 accurate than Wald intervals for small samples or extreme proportions
               </li>
               <li>
-                <strong>Means and custom statistics</strong> — bootstrap percentile intervals
-                (10,000 resamples, seeded for reproducibility)
+                <strong>Means</strong> — t-intervals, or bootstrap percentile intervals (10,000
+                resamples, seeded for reproducibility)
               </li>
               <li>
-                <strong>Comparative analyses</strong> — effect sizes (Cohen&apos;s d)
+                <strong>Comparative analyses</strong> — effect sizes (Cohen&apos;s d for two means,
+                the ratio for two rates)
               </li>
             </ul>
             <p>
