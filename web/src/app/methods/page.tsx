@@ -61,7 +61,8 @@ export default function MethodsPage() {
           </div>
           <div className="prose prose-slate dark:prose-invert max-w-none">
             <p>
-              Datasets are manually curated (July 2024) using a four-criteria gate documented in{' '}
+              Datasets were curated manually in July 2026 and later checked against the four
+              criteria in{' '}
               <Link href="#decision-records" className="text-federal-blue hover:underline">
                 DR-001
               </Link>
@@ -264,7 +265,7 @@ export default function MethodsPage() {
           <div className="prose prose-slate dark:prose-invert max-w-none">
             <ul>
               <li>
-                <strong>Snapshot at a point in time</strong> — datasets were curated July 2024.
+                <strong>Snapshot at a point in time</strong> — datasets were curated July 2026.
                 Government agencies publish updates continuously; this catalogue is not
                 automatically synced.
               </li>

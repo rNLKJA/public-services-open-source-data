@@ -1,4 +1,5 @@
 import { Database, ExternalLink } from 'lucide-react';
+import { provenanceGraphs, type DatasetProvenance } from '@/lib/provenance';
 
 export default function ProvenancePage() {
   return (
@@ -17,188 +18,16 @@ export default function ProvenancePage() {
             Every dataset in this catalogue has a documented lineage: from official government
             source → retrieval → documentation → publication here. This page visualises the
             provenance chain for 5 representative datasets across different domains and agencies.
+            The details come from each dataset&apos;s README, and the last date is the day its
+            folder was added to the repository.
           </p>
         </section>
 
         {/* Provenance Graphs */}
         <div className="space-y-12">
-          <ProvenanceGraph
-            title="SA Crime Statistics"
-            datasetId="sa-crime-statistics-lga"
-            steps={[
-              {
-                label: 'SA Police Data Portal',
-                url: 'https://data.sa.gov.au',
-                description: 'Official source: aggregate crime counts by LGA and offence type',
-                date: '2024-07-15',
-              },
-              {
-                label: 'Download & Verify',
-                description:
-                  'CSV downloaded, licence verified (CC BY 4.0), field definitions transcribed',
-                date: '2024-07-15',
-              },
-              {
-                label: 'Metadata Documentation',
-                description:
-                  'README created with source URL, retrieval date, temporal coverage (2015-2024), field definitions, known limitations',
-                date: '2024-07-16',
-              },
-              {
-                label: 'Catalogue Integration',
-                description:
-                  'Added to original/datasets/, catalogue.json regenerated, published to GitHub',
-                date: '2024-07-16',
-              },
-            ]}
-          />
-
-          <ProvenanceGraph
-            title="ABS Population Estimates"
-            datasetId="au-population-estimates-lga"
-            steps={[
-              {
-                label: 'ABS.Stat',
-                url: 'https://explore.data.abs.gov.au',
-                description:
-                  'Official source: ABS 3218.0 Regional Population, ERP by LGA and age group',
-                date: '2024-07-10',
-              },
-              {
-                label: 'Data Extraction',
-                description:
-                  'CSV export via ABS.Stat interface, filtered to SA LGAs, years 2016-2023',
-                date: '2024-07-10',
-              },
-              {
-                label: 'Licence Verification',
-                description:
-                  'CC BY 4.0 confirmed from abs.gov.au/website-privacy-copyright-and-disclaimer, attribution requirements documented',
-                date: '2024-07-10',
-              },
-              {
-                label: 'Documentation',
-                description:
-                  'README with ABS catalogue number, retrieval date, field definitions (ERP = Estimated Resident Population), known issue (2021 Census base)',
-                date: '2024-07-11',
-              },
-              {
-                label: 'Publication',
-                description: 'Added to catalogue, GitHub commit, Vercel deployment',
-                date: '2024-07-11',
-              },
-            ]}
-          />
-
-          <ProvenanceGraph
-            title="SA Health ED Wait Times"
-            datasetId="sa-health-emergency-department-wait-times"
-            steps={[
-              {
-                label: 'SA Health Performance Portal',
-                url: 'https://www.sahealth.sa.gov.au/performance',
-                description:
-                  'Official source: quarterly ED performance metrics by hospital, waiting time categories',
-                date: '2024-07-20',
-              },
-              {
-                label: 'Data Retrieval',
-                description:
-                  'Excel workbook downloaded, sheets consolidated, hospital names standardised',
-                date: '2024-07-20',
-              },
-              {
-                label: 'Licence Documentation',
-                description:
-                  'CC BY 4.0 confirmed from the dataset page, attribution requirements documented',
-                date: '2024-07-20',
-              },
-              {
-                label: 'Metadata Creation',
-                description:
-                  'README with source URL, retrieval date, temporal coverage (Q1 2018 - Q2 2024), field definitions, known limitation (excludes private hospitals)',
-                date: '2024-07-21',
-              },
-              {
-                label: 'Catalogue Addition',
-                description: 'Integrated into catalogue, quality checks passed, published',
-                date: '2024-07-21',
-              },
-            ]}
-          />
-
-          <ProvenanceGraph
-            title="AIHW Specialist Homelessness Services"
-            datasetId="au-specialist-homelessness-services"
-            steps={[
-              {
-                label: 'AIHW Data Portal',
-                url: 'https://www.aihw.gov.au/reports-data',
-                description:
-                  'Official source: annual SHS client characteristics, support types, state/territory breakdowns',
-                date: '2024-07-12',
-              },
-              {
-                label: 'Download & Reshape',
-                description: 'Multiple CSV files downloaded, merged by year, SA subset extracted',
-                date: '2024-07-12',
-              },
-              {
-                label: 'Licence Verification',
-                description:
-                  'CC BY 4.0 verified from aihw.gov.au/copyright, attribution requirements (source: AIHW, based on: AIHW for derived work) documented',
-                date: '2024-07-12',
-              },
-              {
-                label: 'Documentation',
-                description:
-                  'README with source, retrieval date, temporal coverage (2011-2023), field definitions, known issue (counting rules changed 2018)',
-                date: '2024-07-13',
-              },
-              {
-                label: 'Publication',
-                description: 'Added to original/datasets/, catalogue rebuilt, GitHub push',
-                date: '2024-07-13',
-              },
-            ]}
-          />
-
-          <ProvenanceGraph
-            title="Productivity Commission ROGS"
-            datasetId="au-ambulance-services-performance"
-            steps={[
-              {
-                label: 'PC ROGS Data Tables',
-                url: 'https://www.pc.gov.au/ongoing/report-on-government-services',
-                description:
-                  'Official source: Report on Government Services, Ambulance Services chapter, performance indicators by state',
-                date: '2024-07-08',
-              },
-              {
-                label: 'Excel Extraction',
-                description:
-                  'Excel tables downloaded, SA sheets extracted, headers cleaned, years aligned',
-                date: '2024-07-08',
-              },
-              {
-                label: 'Licence Confirmation',
-                description:
-                  'CC BY 4.0 confirmed from pc.gov.au/copyright, no exceptions apply to tabular data',
-                date: '2024-07-08',
-              },
-              {
-                label: 'Metadata Documentation',
-                description:
-                  'README with source URL, retrieval date, temporal coverage (2015-2024), field definitions, known limitation (reporting standards changed 2020)',
-                date: '2024-07-09',
-              },
-              {
-                label: 'Catalogue Integration',
-                description: 'Added to catalogue, regenerated JSON, deployed',
-                date: '2024-07-09',
-              },
-            ]}
-          />
+          {provenanceGraphs.map((graph) => (
+            <ProvenanceGraph key={graph.datasetId} {...graph} />
+          ))}
         </div>
 
         {/* Attribution Chains */}
@@ -243,20 +72,7 @@ export default function ProvenancePage() {
   );
 }
 
-function ProvenanceGraph({
-  title,
-  datasetId,
-  steps,
-}: {
-  title: string;
-  datasetId: string;
-  steps: Array<{
-    label: string;
-    url?: string;
-    description: string;
-    date: string;
-  }>;
-}) {
+function ProvenanceGraph({ title, datasetId, steps }: DatasetProvenance) {
   return (
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-8">
       <div className="flex items-start gap-3 mb-6">
@@ -298,9 +114,11 @@ function ProvenanceGraph({
                     </a>
                   )}
                 </h3>
-                <span className="text-sm text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap">
-                  {step.date}
-                </span>
+                {step.date && (
+                  <span className="text-sm text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap">
+                    {step.date}
+                  </span>
+                )}
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-400">{step.description}</p>
             </div>

@@ -127,7 +127,7 @@ All datasets are aggregate or de-identified public releases from official source
 
 **Maintained by:** Sunchuangyu "Rin" Huang ([rNLKJA](https://github.com/rNLKJA))
 
-**Personal project** (July 2024)
+**Personal project** (July 2026)
 
 This is a data curation and documentation project. The contribution is provenance tracking, metadata quality and catalogue infrastructure — not original statistical analysis.
 

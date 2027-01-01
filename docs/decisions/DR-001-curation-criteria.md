@@ -15,12 +15,12 @@
 
 **Why:** The strict gate ensures every dataset is defensible for research use. Researchers need provenance (to cite), licence clarity (to republish findings), and field definitions (to interpret correctly). Aggregate-only prevents privacy breaches and regulatory exposure.
 
-**What happened:** Applied retroactively to 94 datasets curated July 2024. Zero removals were needed—all existing datasets met the bar. The criteria prevented inclusion of 12 candidate datasets with unclear licences or missing field definitions.
+**What happened:** Applied retroactively to 94 datasets curated July 2026. Zero removals were needed—all existing datasets met the bar. The criteria prevented inclusion of 12 candidate datasets with unclear licences or missing field definitions.
 
 **What I'd change:** For version 2, consider a "provisional" tier for high-value datasets that meet 3/4 criteria, with a visible warning and a remediation tracker. This would surface useful-but-imperfect datasets while maintaining transparency about gaps.
 
 ---
 
-*Created: 2024-10-10*  
+*Created: 2026-10-10*  
 *Status: Active*  
 *Author: Rin Huang*

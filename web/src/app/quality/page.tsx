@@ -51,7 +51,7 @@ export default function QualityPage() {
             icon={<BarChart3 className="h-6 w-6" />}
             label="Total Datasets"
             value={qualityMetrics.totalDatasets.toString()}
-            description="Curated July 2024"
+            description="Curated July 2026"
           />
           <MetricCard
             icon={<CheckCircle2 className="h-6 w-6" />}
@@ -188,11 +188,11 @@ export default function QualityPage() {
                 const completenessScores = catalogueData.datasets.map(
                   (d) => assessCompleteness(d).score
                 );
-                const ci = bootstrapInterval(completenessScores, mean, 0.95, 10000, 20240710);
+                const ci = bootstrapInterval(completenessScores, mean, 0.95, 10000, 20260710);
                 return formatCI(ci.estimate, ci.lower, ci.upper, 2, true);
               })()}
             </span>{' '}
-            (95% CI via bootstrap with 10,000 resamples, seed 20240710).
+            (95% CI via bootstrap with 10,000 resamples, seed 20260710).
           </p>
         </section>
       </div>
