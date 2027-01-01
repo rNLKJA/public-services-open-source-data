@@ -109,7 +109,7 @@ cd web && pnpm format
 
 ## 🔍 Data Sources
 
-All datasets are aggregate or de-identified public releases from official sources:
+All datasets are public releases from official sources:
 
 - Australian Bureau of Statistics (ABS)
 - SA Government agencies (CBS, DIT, DEW, SA Health, SA Police, EPA, PIRSA)
@@ -160,4 +160,4 @@ To suggest a dataset or report an issue, please open an issue on the GitHub repo
 
 ---
 
-**Note:** This project documents open government data released under open licences. No proprietary, personal or sensitive data is included.
+**Note:** This project documents open government data released under open licences. No proprietary data is included. Most datasets are totals, but some have one row per person, licence or event. [COMPLIANCE.md](COMPLIANCE.md) lists those and says how people's names are handled.

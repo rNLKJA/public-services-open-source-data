@@ -65,7 +65,7 @@ export default function AboutPage() {
               Data Sources
             </h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-              All datasets are aggregate or de-identified public releases from official sources:
+              All datasets are public releases from official sources:
             </p>
             <ul className="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2">
               <li>Australian Bureau of Statistics (ABS)</li>

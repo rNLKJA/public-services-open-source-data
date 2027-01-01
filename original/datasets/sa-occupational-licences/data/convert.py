@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """
-Converts raw/ CBS occupational licence source files into tidy, ready-to-use CSVs.
+Redacts the register workbook in raw/, then converts the raw/ CBS occupational
+licence source files into tidy, ready-to-use CSVs.
+
+Run from the dataset folder: python3 data/convert.py
 
 Two source families:
 1. occupational-licences-september-2018.xlsx - the full licensee-level register
-   (194,620 records). Split into three tidy tables and redacted per this
-   repository's standing "no individual-identifying fields" rule (see README's
-   Privacy check section): individual licensee names are withheld, and street-
-   level address detail is dropped for every row (kept at suburb/postcode/state
-   only), regardless of entity type.
+   (194,620 records). The source's file names individual people, so the workbook
+   is redacted in place before anything is built from it, per this repository's
+   standing "no individual-identifying fields" rule (see README's Privacy check
+   section). raw/ therefore holds a redacted copy, not the file as published.
+   Running the script again leaves a redacted workbook as it is. The redacted
+   workbook is then split into three tidy tables.
 2. annual-report-cbs-*.csv - six CBS Annual Report tables (2014-15 to 2017-18
    aggregate counts by Act), each with its own layout. Merged into one tidy
    long-format table.
@@ -17,12 +21,19 @@ import csv
 import datetime
 import html
 import re
+from collections import Counter
 from pathlib import Path
 
 RAW = Path(__file__).parent.parent / "raw"
 OUT = Path(__file__).parent
+REGISTER = RAW / "occupational-licences-september-2018.xlsx"
 
 REDACTED = "[individual licensee - name withheld for privacy]"
+WITHHELD = "[wording withheld for privacy - may name a person]"
+
+# Free text is kept only when at least this many licences share its vocabulary
+# (see redact_wording).
+MIN_SHARED = 5
 
 JURISDICTIONS = {
     "BLD": ("Building Work Contractors Act 1995", "building work contractors and supervisors"),
@@ -51,6 +62,23 @@ LICENCE_STATUS = {
     "SP": "Suspended [inferred, unconfirmed]",
 }
 
+# The register workbook's columns, in the source's order
+COLUMNS = (
+    "LicenseeName", "JurCode", "LicenceNumber", "EntityType", "LicenceStatus",
+    "DateGranted", "ServiceAddress", "CatSubCats", "Conds",
+)
+NAME, _, _, ENTITY_TYPE, _, DATE_GRANTED, ADDRESS, CATEGORIES, CONDITIONS = range(len(COLUMNS))
+
+WORD_RE = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*")
+DETAILS_RE = re.compile(r"(?<=<Details>)[^<]*(?=</Details>)")
+ADDRESS_KEPT_RE = re.compile(r"<(Suburb|Postcode|State|Country)>([^<]*)</\1>")
+STREET_RE = re.compile(
+    r"\b(street|st$|road|rd|avenue|ave|terrace|tce|drive|crescent|cres|court|ct|place|"
+    r"highway|hwy|lane|parade|pde|boulevard|close|circuit|square|mall|house|unit|lot|"
+    r"shop|level|suite)\b",
+    re.I,
+)
+
 ADDR_RE = re.compile(r"<Suburb>(.*?)</Suburb>|<Postcode>(.*?)</Postcode>|<State>(.*?)</State>")
 CATSUBCAT_RE = re.compile(
     r"<CatSubCat><CatCode>(.*?)</CatCode><CondCode>(.*?)</CondCode>"
@@ -60,6 +88,90 @@ CONDS_RE = re.compile(
     r"<Conds><CatCode>(.*?)</CatCode><CondCode>(.*?)</CondCode>"
     r"<Details>(.*?)</Details><ItemType>(.*?)</ItemType><SubCatCode>(.*?)</SubCatCode></Conds>"
 )
+
+
+def words(text):
+    return [w.upper() for w in WORD_RE.findall(html.unescape(text))]
+
+
+def shared_vocabulary(rows):
+    """Every word of the wordings that at least MIN_SHARED licences have in common."""
+    licences = Counter()
+    for row in rows:
+        licences.update({d for cell in (row[CATEGORIES], row[CONDITIONS]) for d in DETAILS_RE.findall(cell)})
+    return {w for d, n in licences.items() if n >= MIN_SHARED and d != WITHHELD for w in words(d)}
+
+
+def redact_wording(cell, shared):
+    """Some conditions name a person ("only whilst in partnership with ..."), and
+    the source doesn't mark which. Standard wordings are repeated on many
+    licences, while a name is not, so a wording stays only if all of its words
+    are in the shared vocabulary. Otherwise the whole wording is withheld."""
+    return DETAILS_RE.sub(lambda m: m.group() if shared.issuperset(words(m.group())) else WITHHELD, cell)
+
+
+def redact_address(cell, suburbs):
+    """Keeps suburb, postcode, state and country. Drops street, unit, PO box and
+    free-form address lines, and the few suburb values that hold a street."""
+    if cell == "NULL":
+        return cell
+    kept = ""
+    for tag, value in ADDRESS_KEPT_RE.findall(cell):
+        if tag == "Suburb" and STREET_RE.search(value) and suburbs[value] < MIN_SHARED:
+            value = ""
+        kept += f"<{tag}>{value}</{tag}>"
+    return f"<ServiceAddress>{kept}</ServiceAddress>"
+
+
+def redact_register():
+    """Redacts the workbook in place, before anything is built from it."""
+    import openpyxl
+    from openpyxl.cell import WriteOnlyCell
+
+    wb = openpyxl.load_workbook(REGISTER, read_only=True)
+    title = wb.sheetnames[0]
+    header, *rows = wb[title].iter_rows(values_only=True)
+    wb.close()
+    if header != COLUMNS or {row[ENTITY_TYPE] for row in rows} - set(ENTITY_TYPES):
+        raise SystemExit("The register's columns or entity types have changed, so names can't be withheld safely")
+
+    # Names of individuals, compared by their words. The source codes one of
+    # these people as a company as well, and that record's name is withheld too.
+    people = {tuple(words(row[NAME])) for row in rows if row[ENTITY_TYPE] == "P"}
+    shared = shared_vocabulary(rows)
+    suburbs = Counter(v for row in rows for tag, v in ADDRESS_KEPT_RE.findall(row[ADDRESS]) if tag == "Suburb")
+    redacted = []
+    for row in rows:
+        new = list(row)
+        if tuple(words(row[NAME])) in people:
+            new[NAME] = REDACTED
+        new[ADDRESS] = redact_address(row[ADDRESS], suburbs)
+        new[CATEGORIES] = redact_wording(row[CATEGORIES], shared)
+        new[CONDITIONS] = redact_wording(row[CONDITIONS], shared)
+        redacted.append(tuple(new))
+
+    if redacted == rows:
+        print("raw/ register: already redacted, left as it is")
+        return
+
+    # A new workbook, so that nothing of the old one stays behind: no author in
+    # the file properties and no leftover entries in the shared strings table.
+    wb = openpyxl.Workbook(write_only=True)
+    ws = wb.create_sheet(title)
+    ws.append(header)
+    for row in redacted:
+        granted = WriteOnlyCell(ws, row[DATE_GRANTED])
+        granted.number_format = "mm-dd-yy"  # Excel's own short date, as in the source
+        ws.append([*row[:DATE_GRANTED], granted, *row[DATE_GRANTED + 1:]])
+    wb.properties.title = "Occupational licences, September 2018 (redacted copy)"
+    wb.properties.description = "Not the file as published. See Privacy check in the dataset's README."
+    # Saved beside the register first, so that a failed save can't damage it
+    unfinished = REGISTER.with_suffix(".tmp")
+    wb.save(unfinished)
+    unfinished.replace(REGISTER)
+    for column in (NAME, ADDRESS, CATEGORIES, CONDITIONS):
+        changed = sum(old[column] != new[column] for old, new in zip(rows, redacted))
+        print(f"raw/ register: redacted {header[column]} in {changed} of {len(rows)} records")
 
 
 def parse_address(raw):
@@ -79,7 +191,7 @@ def parse_address(raw):
 def convert_register():
     import openpyxl
 
-    wb = openpyxl.load_workbook(RAW / "occupational-licences-september-2018.xlsx", read_only=True)
+    wb = openpyxl.load_workbook(REGISTER, read_only=True)
     ws = wb[wb.sheetnames[0]]
 
     licences_f = open(OUT / "occupational_licences.csv", "w", newline="", encoding="utf-8")
@@ -239,5 +351,6 @@ def convert_annual_reports():
 
 
 if __name__ == "__main__":
+    redact_register()
     convert_register()
     convert_annual_reports()

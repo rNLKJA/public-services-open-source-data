@@ -1,2 +1,4 @@
 # Check the data files out exactly as they are stored, so that their sizes match catalogue.json
 original/datasets/** -text
+# convert.py generates these tables, and they are too large to read as a diff
+original/datasets/sa-occupational-licences/data/occupational_*.csv -diff linguist-generated

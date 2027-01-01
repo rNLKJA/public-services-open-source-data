@@ -6,11 +6,30 @@ This repository contains South Australian and Australian government open data. T
 
 - **Privacy Act 1988 (Cth)** and the **Australian Privacy Principles (APPs)** govern personal information handling by Australian Government agencies and many private-sector organisations. The Act was substantially amended by the **Privacy and Other Legislation Amendment Act 2024** (Royal Assent 10 December 2024); most changes commenced through 2025, with the automated-decision-making disclosure requirement commencing 10 December 2026, and further "agreed in principle" reforms flagged for 2026. [Norton Rose Fulbright](https://www.nortonrosefulbright.com/en/knowledge/publications/be98b0ff/australian-privacy-alert-parliament-passes-major-and-meaningful-privacy-law-reform); [Man of Many](https://manofmany.com/culture/advice/australian-privacy-laws).
 - **South Australian Government agencies** (the source of most datasets here) additionally operate under the **Information Privacy Principles Instruction (IPPI)**, a Premier and Cabinet Administrative Instruction (Circular PC012, first issued 1 July 1989, most recently reissued May 2020). It binds SA public sector agencies as policy, though — unlike the Commonwealth Act — it isn't directly enforceable in court. [State Records of South Australia](https://www.archives.sa.gov.au/managing-information/privacy-in-south-australia/information-privacy-principles-instruction).
-- **GDPR does not apply here.** GDPR's territorial scope covers processing of personal data of individuals in the EU, or offering goods/services to or monitoring EU-based individuals. This repository redistributes Australian government open data about places (schools, suburbs, councils) and de-identified offence records — it doesn't process EU residents' personal data or target EU users. Where GDPR-style discipline is good practice anyway (data minimisation, purpose limitation, clear provenance), this repository follows it, but the compliance obligation actually in force is the Australian one above.
+- **GDPR does not apply here.** GDPR's territorial scope covers processing of personal data of individuals in the EU, or offering goods/services to or monitoring EU-based individuals. This repository redistributes Australian government open data about places (schools, suburbs, councils) and the registers and event records listed below — it doesn't process EU residents' personal data or target EU users. Where GDPR-style discipline is good practice anyway (data minimisation, purpose limitation, clear provenance), this repository follows it, but the compliance obligation actually in force is the Australian one above.
 
 ### Individual-level data check
 
-The one dataset here with row-level (not pre-aggregated) records is `sa-expiation-notices`. Its official data dictionary (mirrored in that dataset's folder) confirms the published fields do **not** include a person's name, home address, or full vehicle registration plate — only vehicle description (year/colour/make/model), licence/registration **state**, offence location (road, suburb, camera/location code), speed detected, and financial fields. This matches what SAPOL has already published as open data (CC BY 4.0) for over a decade. Joining it against school location data doesn't expose anything beyond what SAPOL already publishes — it changes what analysis is possible, not the underlying disclosure.
+Most datasets here are totals. The 12 below have one row per person, licence or event, and each was checked for people's names in January 2027.
+
+| Dataset | One row is | People's names |
+|---|---|---|
+| `sa-occupational-licences` | An occupational licence | Withheld, and so are street addresses. Business names are kept. |
+| `au-consumer-credit-licensing` | A credit licence, or a representative of a licence holder | Withheld for individuals. Business and partnership names are kept. |
+| `sa-mineral-tenements` | A mining tenement, or an application for one | Withheld for most people. Company names are kept. |
+| `au-native-title-determinations` | A court determination, or a land use agreement | In the names of court cases, determinations and agreements, and for some applicants. |
+| `au-federal-election-results` | An election candidate, in some of its tables | Published, because candidates stand for public office. |
+| `sa-local-government-elections` | An election candidate, in two of its tables | Published, for the same reason. |
+| `sa-road-crash-data` | A crash, a vehicle or a casualty | None |
+| `sa-apprenticeships-traineeships` | A training contract | None |
+| `sa-mfs-fire-service-incidents` | A fire service incident | None |
+| `sa-icac-corruption-oversight-statistics` | A sanction of a police officer, in one of its tables | None |
+| `sa-ombudsman-complaint-statistics` | A complaint, in two of its tables and in a source file that `sa-foi-statistics` also holds | None |
+| `au-historical-disaster-events` | A disaster | In a few descriptions, mostly of office holders, and as the author of one entry. |
+
+Rows without a name still carry some re-identification risk, as [DR-003](docs/decisions/DR-003-aggregation-privacy.md) explains. So do small counts. In the suburb tables of `sa-crime-statistics`, 87% of the rows count a single offence on one day.
+
+`sa-expiation-notices` and `sa-land-division-applications` have one row per record at the source too. This repository holds only their field lists and a script that fetches the rows. The official data dictionary for `sa-expiation-notices` (mirrored in that dataset's folder) confirms the published fields do **not** include a person's name, home address, or full vehicle registration plate — only vehicle description (year/colour/make/model), licence/registration **state**, offence location (road, suburb, camera/location code), speed detected, and financial fields. This matches what SAPOL has already published as open data (CC BY 4.0) for over a decade. Joining it against school location data doesn't expose anything beyond what SAPOL already publishes — it changes what analysis is possible, not the underlying disclosure.
 
 ## Licensing
 
