@@ -13,15 +13,15 @@ function mean(values: number[]): number {
 
 export default function QualityPage() {
   const catalogueData = getCatalogueData();
-  // Use 2026 as the reference year for timeliness calculations (current at build time)
-  const currentYear = 2026;
+  // Measure timeliness from the year in which the catalogue was generated
+  const referenceYear = Number(catalogueData.generated.slice(0, 4));
 
-  const qualityMetrics = computeCatalogueQuality(catalogueData.datasets, currentYear);
+  const qualityMetrics = computeCatalogueQuality(catalogueData.datasets, referenceYear);
 
   // Sort datasets by completeness score
   const datasetQuality = catalogueData.datasets.map((dataset) => {
     const completeness = assessCompleteness(dataset);
-    const timeliness = assessTimeliness(dataset, currentYear);
+    const timeliness = assessTimeliness(dataset, referenceYear);
     return {
       id: dataset.id,
       name: dataset.name,
@@ -33,6 +33,7 @@ export default function QualityPage() {
   const sortedByCompleteness = [...datasetQuality].sort(
     (a, b) => b.completeness.score - a.completeness.score
   );
+  const completeCount = datasetQuality.filter((d) => d.completeness.score === 1).length;
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -50,7 +51,7 @@ export default function QualityPage() {
             icon={<BarChart3 className="h-6 w-6" />}
             label="Total Datasets"
             value={qualityMetrics.totalDatasets.toString()}
-            description="Curated July 2024"
+            description="Curated July 2026"
           />
           <MetricCard
             icon={<CheckCircle2 className="h-6 w-6" />}
@@ -62,13 +63,13 @@ export default function QualityPage() {
             icon={<Clock className="h-6 w-6" />}
             label="Current Data"
             value={`${qualityMetrics.datasetsWithCurrentData}/${qualityMetrics.totalDatasets}`}
-            description="Updated within 1 year"
+            description={`Covers ${referenceYear - 1} or later`}
           />
           <MetricCard
             icon={<FileText className="h-6 w-6" />}
             label="Avg Documentation"
             value={(qualityMetrics.avgDocScore * 100).toFixed(1) + '%'}
-            description="Field defs, provenance, limits"
+            description="README and licence recorded"
           />
         </div>
 
@@ -82,26 +83,32 @@ export default function QualityPage() {
               <strong className="text-slate-900 dark:text-slate-100">Completeness:</strong>{' '}
               Proportion of expected metadata fields present (name, domains, licence, temporal
               coverage, file count, README path). Deductions applied for empty domains or missing
-              licence text.
+              licence text. Temporal coverage is missing where the README doesn&apos;t state it.
             </div>
             <div>
-              <strong className="text-slate-900 dark:text-slate-100">Timeliness:</strong> Days since
-              last data update, inferred from temporal coverage. Datasets with data from current
-              year or previous year are considered &quot;current&quot;.
+              <strong className="text-slate-900 dark:text-slate-100">Timeliness:</strong> The last
+              year that the data covers, according to the README. Datasets with data from{' '}
+              {referenceYear - 1} or later are considered &quot;current&quot;, because this
+              catalogue was generated in {referenceYear}. {qualityMetrics.datasetsWithoutLastYear}{' '}
+              datasets don&apos;t state a last year, so they aren&apos;t counted as current.
             </div>
             <div>
-              <strong className="text-slate-900 dark:text-slate-100">Documentation:</strong>{' '}
-              Presence of README (field definitions), licence documentation (provenance), and
-              assumed known limitations. Score: 0.33 per component.
+              <strong className="text-slate-900 dark:text-slate-100">Documentation:</strong> Whether
+              the catalogue records a README and a licence. The README&apos;s content isn&apos;t
+              checked.
             </div>
           </div>
         </section>
 
-        {/* Top Performers */}
+        {/* Completeness by dataset */}
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-6">
-            Top 10 by Completeness
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-3">
+            Completeness by Dataset
           </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+            {completeCount} of {qualityMetrics.totalDatasets} datasets have every metadata field.
+            The first 10 of them are listed here, in alphabetical order.
+          </p>
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
             <table className="w-full">
               <thead className="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
@@ -116,7 +123,7 @@ export default function QualityPage() {
                     Timeliness
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Last Updated
+                    Covers Until
                   </th>
                 </tr>
               </thead>
@@ -140,18 +147,22 @@ export default function QualityPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      {item.timeliness.isCurrent ? (
+                      {item.timeliness.yearsOld === null ? (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">
+                          Unknown
+                        </span>
+                      ) : item.timeliness.isCurrent ? (
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
                           Current
                         </span>
                       ) : (
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
-                          {Math.floor(item.timeliness.daysStale / 365)}y stale
+                          {item.timeliness.yearsOld}y old
                         </span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-mono">
-                      {item.timeliness.lastUpdated}
+                      {item.timeliness.lastYear ?? 'Not stated'}
                     </td>
                   </tr>
                 ))}
@@ -177,11 +188,11 @@ export default function QualityPage() {
                 const completenessScores = catalogueData.datasets.map(
                   (d) => assessCompleteness(d).score
                 );
-                const ci = bootstrapInterval(completenessScores, mean, 0.95, 10000, 20240710);
+                const ci = bootstrapInterval(completenessScores, mean, 0.95, 10000, 20260710);
                 return formatCI(ci.estimate, ci.lower, ci.upper, 2, true);
               })()}
             </span>{' '}
-            (95% CI via bootstrap with 10,000 resamples, seed 20240710).
+            (95% CI via bootstrap with 10,000 resamples, seed 20260710).
           </p>
         </section>
       </div>
@@ -211,7 +222,7 @@ function MetricCard({
           <div className="text-2xl font-semibold text-slate-900 dark:text-slate-100">{value}</div>
         </div>
       </div>
-      <div className="text-xs text-slate-500 dark:text-slate-500">{description}</div>
+      <div className="text-xs text-slate-500 dark:text-slate-400">{description}</div>
     </div>
   );
 }

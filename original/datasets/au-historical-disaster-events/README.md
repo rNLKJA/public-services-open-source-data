@@ -3,7 +3,7 @@
 **Source:** *Disaster Events with Category Impact and Location*, published by the **Attorney-General's Department** (Australian Emergency Management Knowledge Hub, contact `emknowledge@ag.gov.au`) on [data.gov.au](https://data.gov.au/data/dataset/disaster-events-with-category-impact-and-location) (dataset ID `26e2ebff-6cd5-4631-9653-18b56526e354`)
 **Licence:** [Creative Commons Attribution 3.0 Australia](http://creativecommons.org/licenses/by/3.0/au/) (CC BY 3.0 AU) — confirmed directly via `data.gov.au`'s own CKAN `package_show` API: `license_id: cc-by`, `license_title: Creative Commons Attribution 3.0 Australia`, `license_url: http://creativecommons.org/licenses/by/3.0/au/`.
 **Update frequency:** **Never** — the source's own CKAN metadata records `update_freq: never`. This is a static historical extract from the (now largely superseded) Australian Emergency Management Knowledge Hub, not a live feed; its most recent event record is from 2014, even though the metadata record itself was last touched 11 August 2023.
-**Coverage:** All of Australia, 673 recorded disaster/major-incident events, 1753 to 2014, with a dedicated South Australia subset (74 events where South Australia is listed among the affected regions, 1857 to 2014).
+**Coverage:** All of Australia, 673 recorded disaster/major-incident events, 1622 to 2014, with a dedicated South Australia subset (74 events where South Australia is listed among the affected regions, 1857 to 2014). The source dates its three oldest events as 1 January 1753, but its own descriptions say that these shipwrecks happened in 1622, 1656 and 1727.
 **Retrieved:** 9 July 2026 (`data.gov.au`'s CKAN API and file download both reachable directly this run over plain HTTPS)
 
 ## What it is

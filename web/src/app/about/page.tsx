@@ -22,11 +22,11 @@ export default function AboutPage() {
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
               The SA & AU Open Data Atlas is a curated collection of 94+ open South Australian and
               Australian government datasets for public-service research, policy analysis and civic
-              tools. Every dataset in the catalogue traces back to an official government source
-              with licence, retrieval date and field definitions documented.
+              tools. Every dataset in the catalogue traces back to an official government source,
+              with its licence and retrieval date documented.
             </p>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-              This is a <strong>personal data curation project</strong> started in July 2024. The
+              This is a <strong>personal data curation project</strong> started in July 2026. The
               contribution here is documentation, provenance tracking and metadata quality — not
               original statistical analysis or research findings.
             </p>
@@ -44,13 +44,13 @@ export default function AboutPage() {
               />
               <FeatureBox
                 icon={<FileText className="h-6 w-6" />}
-                title="Complete Documentation"
-                description="Every dataset includes source URL, licence, retrieval date, field definitions, coverage period and known issues"
+                title="Documentation"
+                description="Every dataset gives its source, licence and retrieval date. Nearly all give field definitions and known issues, and most state the years they cover"
               />
               <FeatureBox
                 icon={<Shield className="h-6 w-6" />}
                 title="Traced Provenance"
-                description="PROVENANCE.md files document data lineage from original government publication to processed files"
+                description="Each dataset's README links to the official source and gives the date when the data was retrieved"
               />
               <FeatureBox
                 icon={<Globe className="h-6 w-6" />}
@@ -130,8 +130,9 @@ export default function AboutPage() {
             </p>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
               <strong>Datasets:</strong> Each dataset retains its original government licence
-              (predominantly CC BY 4.0 or Crown Copyright with reuse permissions). See individual
-              dataset README files for specific licence terms and attribution requirements.
+              (Creative Commons Attribution, mostly CC BY 4.0). See individual dataset README files
+              for specific licence terms, and LICENSE-DATA.md in the repository for how to credit
+              most of the sources.
             </p>
           </section>
 

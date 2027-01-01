@@ -174,7 +174,7 @@ test.describe('Showcase: Key Feature Screenshots', () => {
   });
 
   test('02 - Landing page (dark mode)', async ({ page }) => {
-    // The dark styles follow the system setting, not the class on the page
+    // The site starts in the theme that the system setting asks for
     await page.emulateMedia({ colorScheme: 'dark' });
     await openPage(page);
     await page.waitForTimeout(500);

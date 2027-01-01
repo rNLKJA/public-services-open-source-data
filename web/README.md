@@ -6,7 +6,7 @@ A modern, searchable catalogue browser for South Australian and Australian gover
 
 ### Core Catalogue
 
-- **Searchable Catalogue**: Browse and filter 94+ datasets by domain, licence, format, and keywords
+- **Searchable Catalogue**: Browse 94+ datasets, filter them by domain or licence, or search by name
 - **Hero Datasets**: Featured high-impact datasets on the landing page
 - **Responsive Design**: Mobile-first interface with dark mode support
 - **Civic Design Language**: Federal blue and SA red colour palette with tabular typography
@@ -23,15 +23,15 @@ A modern, searchable catalogue browser for South Australian and Australian gover
 #### Statistical Rigour
 
 - **Statistical Library**: Wilson score intervals for proportions, bootstrap intervals for custom statistics, effect sizes (Cohen's d)
-- **Demo Analyses** (`/analyses`): 4 cross-dataset case studies showcasing confidence intervals, sample sizes, and effect sizes
+- **Demo Analyses** (`/analyses`): 4 written case studies that each show a method on example data
 - **Unit Tests**: Full test coverage for statistical functions verified against reference values
 
 #### Methodology Transparency
 
 - **Methods Page** (`/methods`): Complete documentation of data provenance, curation method, quality assessment, statistical approach, and limitations
-- **AI Use Statement**: BYOK (Bring Your Own Key) AI features with full transparency, audit logging, and governance alignment
+- **AI Use Statement**: Planned BYOK (Bring Your Own Key) AI features with full transparency, audit logging, and governance alignment
 
-#### AI Features (Optional, BYOK)
+#### Planned AI Features (Optional, BYOK)
 
 - **Dataset Recommender**: AI-powered suggestions based on research questions (requires user's own API key)
 - **Audit Trail**: All AI interactions logged to IndexedDB with full transparency (viewable at `/ai-log`, exportable as JSON)

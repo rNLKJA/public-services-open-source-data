@@ -13,10 +13,9 @@ export interface DatasetQuality {
     fieldCoverage: number; // proportion of expected fields present
   };
   timeliness: {
-    lastUpdated: string; // ISO date
-    daysStale: number;
-    updateFrequency?: string;
-    isCurrent: boolean; // within expected update window
+    lastYear: number | null; // last year the data covers, null if not stated
+    yearsOld: number | null;
+    isCurrent: boolean;
   };
   documentation: {
     hasFieldDefinitions: boolean;
@@ -74,7 +73,8 @@ export function assessCompleteness(dataset: {
   const missingFields: string[] = [];
 
   for (const field of EXPECTED_FIELDS) {
-    if (!(field in dataset) || dataset[field] === null || dataset[field] === undefined) {
+    const value = dataset[field];
+    if (value === null || value === undefined || value === 'Not stated') {
       missingFields.push(field);
     }
   }
@@ -100,35 +100,27 @@ export function assessCompleteness(dataset: {
 }
 
 /**
- * Assess timeliness of dataset
+ * Assess timeliness of dataset from the last year that its data covers
+ *
+ * "1989 onwards" and "Not stated" give no last year, so those datasets don't count as current.
  */
 export function assessTimeliness(
-  dataset: {
-    temporal_coverage?: string;
-    id: string;
-  },
-  currentYear: number
+  dataset: { temporal_coverage?: string },
+  referenceYear: number
 ): {
-  lastUpdated: string;
-  daysStale: number;
+  lastYear: number | null;
+  yearsOld: number | null;
   isCurrent: boolean;
 } {
   // Extract end year from temporal_coverage (e.g., "2015-2024" or "2024")
-  const coverage = dataset.temporal_coverage || '';
-  const years = coverage.match(/\d{4}/g);
-  const endYear = years ? Math.max(...years.map(Number)) : 0;
+  const endYear = dataset.temporal_coverage?.match(/\d{4}$/);
+  if (!endYear) return { lastYear: null, yearsOld: null, isCurrent: false };
 
-  const yearsStale = currentYear - endYear;
-  const daysStale = yearsStale * 365; // Rough approximation
+  const lastYear = Number(endYear[0]);
+  const yearsOld = Math.max(0, referenceYear - lastYear); // Projections end in the future
 
-  // Consider current if data is from current year or previous year
-  const isCurrent = yearsStale <= 1;
-
-  return {
-    lastUpdated: endYear ? `${endYear}-12-31` : 'unknown',
-    daysStale,
-    isCurrent,
-  };
+  // Consider current if data is from the reference year or the year before
+  return { lastYear, yearsOld, isCurrent: yearsOld <= 1 };
 }
 
 /**
@@ -177,13 +169,13 @@ export function computeCatalogueQuality(
     readme_path?: unknown;
     id?: unknown;
   }>,
-  currentYear: number
+  referenceYear: number
 ): {
   totalDatasets: number;
   avgCompletenessScore: number;
   avgDocScore: number;
   datasetsWithCurrentData: number;
-  avgDaysStale: number;
+  datasetsWithoutLastYear: number;
 } {
   if (datasets.length === 0) {
     return {
@@ -191,27 +183,24 @@ export function computeCatalogueQuality(
       avgCompletenessScore: 0,
       avgDocScore: 0,
       datasetsWithCurrentData: 0,
-      avgDaysStale: 0,
+      datasetsWithoutLastYear: 0,
     };
   }
 
   let totalCompleteness = 0;
   let totalDocScore = 0;
-  let totalDaysStale = 0;
   let currentCount = 0;
+  let withoutLastYearCount = 0;
 
   for (const dataset of datasets) {
     const completeness = assessCompleteness(dataset);
-    const timeliness = assessTimeliness(
-      dataset as { temporal_coverage?: string; id: string },
-      currentYear
-    );
+    const timeliness = assessTimeliness(dataset as { temporal_coverage?: string }, referenceYear);
     const docs = assessDocumentation(dataset as { readme_path?: string; licence?: string });
 
     totalCompleteness += completeness.score;
     totalDocScore += docs.docScore;
-    totalDaysStale += timeliness.daysStale;
     if (timeliness.isCurrent) currentCount++;
+    if (timeliness.lastYear === null) withoutLastYearCount++;
   }
 
   return {
@@ -219,7 +208,7 @@ export function computeCatalogueQuality(
     avgCompletenessScore: totalCompleteness / datasets.length,
     avgDocScore: totalDocScore / datasets.length,
     datasetsWithCurrentData: currentCount,
-    avgDaysStale: totalDaysStale / datasets.length,
+    datasetsWithoutLastYear: withoutLastYearCount,
   };
 }
 

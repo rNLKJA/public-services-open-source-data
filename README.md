@@ -1,6 +1,6 @@
 # SA & AU Open Data Atlas
 
-A curated collection of 94+ open South Australian and Australian government datasets for public-service research, policy analysis and civic tools. Every dataset traces back to an official government source with licence, retrieval date and field definitions documented.
+A curated collection of 94+ open South Australian and Australian government datasets for public-service research, policy analysis and civic tools. Every dataset traces back to an official government source, with its licence and retrieval date documented.
 
 🌐 **Live Demo:** https://sa-au-open-data.vercel.app  
 📽️ **Platform Tour:** https://sa-au-open-data.vercel.app/tour
@@ -13,33 +13,33 @@ A curated collection of 94+ open South Australian and Australian government data
 
 | Feature | Description |
 |---------|-------------|
-| ![Catalogue Browser](docs/showcase/03-catalogue.png) | **Catalogue Browser** - Browse 94+ datasets by domain, filter by licence and recency |
-| ![Analysis Gallery](docs/showcase/04-analyses.png) | **Analysis Gallery** - 6 hero visualizations with statistical rigour and uncertainty quantification |
-| ![Provenance Graph](docs/showcase/05-provenance.png) | **Provenance Graph** - Data lineage showing how datasets are joined and transformed |
+| ![Catalogue Browser](docs/showcase/03-catalogue.png) | **Catalogue Browser** - Browse 94+ datasets, filter them by domain or licence, or search by name |
+| ![Case Studies](docs/showcase/04-analyses.png) | **Case Studies** - Four written case studies that each show a method on example data |
+| ![Provenance Graphs](docs/showcase/05-provenance.png) | **Provenance Graphs** - Five graphs that outline the steps from a source to this catalogue |
 | ![Methods Documentation](docs/showcase/06-methods.png) | **Methods Documentation** - Complete methodology, assumptions, and decision records |
-| ![AI Audit Log](docs/showcase/07-ai-log.png) | **AI Audit Log** - Transparency for all AI features with exportable records |
+| ![AI Audit Log](docs/showcase/07-ai-log.png) | **AI Audit Log** - An empty page for now, which will record AI use once the planned AI features are built |
 | ![Mobile Experience](docs/showcase/08-mobile-landing.png) | **Mobile Experience** - Fully responsive design for 375px+ screens |
 
 ### Workflow Walkthrough
 
 **1. Explore the Catalogue**  
-Navigate to the catalogue, filter datasets by domain (crime, health, education, transport), view detailed metadata with full attribution, and download datasets with proper licensing information.
+Open the catalogue, filter it by domain or licence, or search it by name. Each row shows a dataset's licence, the years it covers, the number of files and their size, and links to its folder on GitHub.
 
-**2. Quickstart Gallery**  
-Browse 6 hero visualizations showcasing the catalogue's breadth: crime map, CPI timeline, crash heatmap, school locations, ED waits, and population pyramid. Each includes methodology, uncertainty quantification with confidence intervals, and statistical rigour.
+**2. Read the Case Studies**  
+Four written case studies cover crime rates, emergency department waits, effect sizes and population totals. Each sets out its method, its results and what they mean. The figures are synthetic or simplified, so they are examples and not findings.
 
-**3. Join Datasets**  
-View cross-dataset case studies with provenance graphs showing data lineage. Each join includes complete methodology documentation, uncertainty quantification, and reproducible code for transparency.
+**3. Trace the Data**  
+Case study 4 checks local population totals against the state total, using example figures. Five provenance graphs outline the steps from a source to this catalogue, and the methods page explains how datasets are chosen and how their documentation is assessed.
 
-Visit the [**Platform Tour**](https://sa-au-open-data.vercel.app/tour) for video walkthroughs and more details.
+Visit the [**Platform Tour**](https://sa-au-open-data.vercel.app/tour) for video walkthroughs.
 
 ## 📊 What's Inside
 
 This repository contains:
 
 - **94+ Government Datasets** across 10 domains (health, justice, education, infrastructure, environment, social services, planning, economy, demographics, governance)
-- **Complete Documentation** for every dataset (source, licence, retrieval date, field definitions, coverage period, known issues)
-- **Provenance Tracking** with PROVENANCE.md files documenting data lineage
+- **Documentation** for every dataset, with its source, licence and retrieval date. Nearly all give field definitions and known issues, and most state the years they cover
+- **Provenance Tracking** in each dataset's README, which links to the official source and gives the retrieval date
 - **Interactive Web Catalogue** built with Next.js for browsing and searching datasets
 
 ## 🗂 Repository Structure
@@ -48,10 +48,11 @@ This repository contains:
 public-services-open-source-data/
 ├── original/                  # The original dataset catalogue
 │   ├── datasets/             # 94+ curated datasets with documentation
-│   ├── analysis-ready/       # Pre-processed datasets for specific analyses
+│   ├── analysis-ready/       # One worked example (school-zone speed limits and expiation notices)
 │   └── CATALOGUE.md          # Overview of the catalogue
 ├── scripts/                   # Data processing scripts
-│   ├── catalogue_builder.py  # Generates catalogue.json from dataset READMEs
+│   ├── catalogue_builder.py  # Generates catalogue.json from dataset READMEs and files
+│   ├── coverage.toml         # The words in each README that state the years covered
 │   └── hero_datasets.py      # Generates featured datasets for web app
 └── web/                       # Next.js web application
     ├── src/
@@ -103,6 +104,7 @@ To regenerate these files:
 ```bash
 uv run scripts/catalogue_builder.py
 uv run scripts/hero_datasets.py
+cd web && pnpm format
 ```
 
 ## 🔍 Data Sources
@@ -119,13 +121,13 @@ All datasets are aggregate or de-identified public releases from official source
 
 **Catalogue metadata:** CC0 1.0 Universal — the documentation, curation and metadata are dedicated to the public domain.
 
-**Datasets:** Each dataset retains its original government licence (predominantly CC BY 4.0 or Crown Copyright with reuse permissions). See individual dataset README files in `original/datasets/` for specific licence terms and attribution requirements.
+**Datasets:** Each dataset retains its original government licence. All of them are Creative Commons Attribution (CC BY) licences, mostly version 4.0. See individual dataset README files in `original/datasets/` for specific licence terms, and [LICENSE-DATA.md](LICENSE-DATA.md) for how to credit most of the sources.
 
 ## 👤 Credits
 
 **Maintained by:** Sunchuangyu "Rin" Huang ([rNLKJA](https://github.com/rNLKJA))
 
-**Personal project** (July 2024)
+**Personal project** (July 2026)
 
 This is a data curation and documentation project. The contribution is provenance tracking, metadata quality and catalogue infrastructure — not original statistical analysis.
 

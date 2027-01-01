@@ -3,7 +3,7 @@
 **Source:** *SA Heritage Places*, published by the **Department for Housing and Urban Development (DHUD)**, jointly with the **Department for Environment and Water (DEW)**'s Heritage Branch, on [data.sa.gov.au](https://data.sa.gov.au/data/dataset/sa-heritage-places) (CKAN package `sa-heritage-places`, ID `5ca4f0ea-74df-4743-8748-78320b052222`)
 **Licence:** [Creative Commons Attribution 3.0 Australia](http://creativecommons.org/licenses/by/3.0/au/) (CC BY 3.0 AU) — see "Licence note" below
 **Update frequency:** CKAN's `update_freq` field says "daily"; the source's own metadata report instead states "As required". In practice the archive is refreshed regularly — the mirrored zip was last modified 28 June 2026, 9 days before this run.
-**Coverage:** Statewide, all confirmed and provisional State Heritage Places, Local Heritage Places and Representative Buildings (formerly "Contributory Items"), since October 2002.
+**Coverage:** Statewide, all confirmed and provisional State Heritage Places, Local Heritage Places and Representative Buildings (formerly "Contributory Items"), since October 2002. The listing dates run from 24 July 1980 to 30 April 2026.
 **Retrieved:** 7 July 2026
 
 ## What it is

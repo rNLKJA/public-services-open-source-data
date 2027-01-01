@@ -2,7 +2,7 @@
 
 **Source:** Productivity Commission, [Report on Government Services 2026, Part F, Section 16 — Child protection services](https://www.pc.gov.au/ongoing/report-on-government-services/community-services/child-protection/), "Child protection services – Data tables" (`rogs-2026-partf-section16-child-protection-data-tables.xlsx`)
 **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0). Confirmed directly from the Productivity Commission's own copyright page: *"The Commonwealth owns the copyright in all material produced by this agency. The copyright work is licensed under a Creative Commons Attribution 4.0 International licence, with the exception of the Commonwealth Coat of Arms, the Productivity Commission logo, and content supplied by third parties."* — [pc.gov.au/copyright](https://www.pc.gov.au/copyright/). None of the exceptions apply to this tabular data.
-**Update frequency:** Annual. This is the 2026 edition (data tables dated January 2026), covering the 2024-25 reporting year for most indicators, with 6-10 year back-series on several tables (expenditure and unit-cost tables run 2015-16 to 2024-25).
+**Update frequency:** Annual. This is the 2026 edition (data tables dated January 2026), covering the 2024-25 reporting year for most indicators, with 6-10 year back-series on several tables (expenditure and unit-cost tables run 2015-16 to 2024-25, and tables 16A.40 and 16A.41 start in 2014-15).
 **Retrieved:** 7 July 2026
 
 ## Why a national (Productivity Commission) source, not an SA-government one

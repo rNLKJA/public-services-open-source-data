@@ -216,9 +216,9 @@ export default function AnalysesPage() {
                 after an education intervention
               </p>
               <p>
-                <strong>Method:</strong> Independent samples t-test + Cohen&apos;s d effect size.
-                Report effect size alongside p-value to distinguish statistical significance from
-                practical importance.
+                <strong>Method:</strong> Cohen&apos;s d effect size for two independent groups. It
+                shows whether a difference is large enough to matter in practice, which a p-value
+                alone doesn&apos;t.
               </p>
               <p>
                 <strong>Sample:</strong> n = 10 per group (small sample for illustration)
@@ -358,13 +358,6 @@ export default function AnalysesPage() {
                   Confidence intervals:
                 </strong>{' '}
                 Wilson score for proportions, t-intervals or bootstrap for means
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-federal-blue mt-1">•</span>
-              <span>
-                <strong className="text-slate-900 dark:text-slate-100">Sample sizes:</strong> Stated
-                for every estimate
               </span>
             </li>
             <li className="flex items-start gap-2">

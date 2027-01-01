@@ -97,7 +97,7 @@ function HeroCard({
             {name}
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{description}</p>
-          <span className="inline-block text-xs font-medium text-slate-500 dark:text-slate-500 uppercase tracking-wide">
+          <span className="inline-block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
             {domain}
           </span>
         </div>
