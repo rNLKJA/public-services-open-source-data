@@ -50,7 +50,7 @@ export default function TourPage() {
             },
             {
               label: 'Check the notice',
-              text: 'The figures are synthetic or simplified, so they are examples and not findings',
+              text: 'The figures are made up, so they are examples and not findings',
             },
             {
               label: 'Read one through',

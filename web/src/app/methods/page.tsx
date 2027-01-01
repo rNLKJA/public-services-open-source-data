@@ -277,8 +277,8 @@ export default function MethodsPage() {
               </li>
               <li>
                 <strong>No inferential statistics on original data</strong> — the demo analyses are
-                illustrative showcases of method, not research claims. They use synthetic or
-                aggregate data only.
+                illustrative showcases of method, not research claims. All of their figures are made
+                up.
               </li>
               <li>
                 <strong>Licence interpretation</strong> — licence compatibility decisions (DR-002)

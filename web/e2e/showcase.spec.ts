@@ -323,11 +323,7 @@ test.describe('Showcase: Workflow Recordings', () => {
     // Step 2: Say what the case studies are, while the page's own notice is on screen
     const caseStudies = page.getByRole('heading', { name: /^Case Study \d/ });
     await expect(caseStudies).toHaveCount(4);
-    await addCaption(
-      page,
-      2,
-      'Four case studies show the method, using synthetic or simplified data'
-    );
+    await addCaption(page, 2, 'Four case studies show the method, using made-up figures');
     await pointAt(page, page.getByText('Illustrative Showcases Only'));
     await humanWait(page, 3000);
 
@@ -359,7 +355,11 @@ test.describe('Showcase: Workflow Recordings', () => {
       'Case study 4 compares two population datasets, with example figures'
     );
     await scrollTo(page, page.getByRole('heading', { name: /^Case Study 4/ }), 2500);
-    await humanWait(page, 2500);
+    await humanWait(page, 1500);
+    // The caption would cover the last result, so scroll on until all three show
+    await scrollTo(page, page.getByText('Sum of area estimates', { exact: true }), 1000);
+    await pointAt(page, page.getByText('Discrepancy', { exact: true }));
+    await humanWait(page, 1500);
 
     // Step 2: View the provenance graphs, which only the methods page links to
     await addCaption(page, 2, 'Methods links to the provenance graphs');

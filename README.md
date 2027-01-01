@@ -26,7 +26,7 @@ A curated collection of 94+ open South Australian and Australian government data
 Open the catalogue, filter it by domain or licence, or search it by name. Each row shows a dataset's licence, the years it covers, the number of files and their size, and links to its folder on GitHub.
 
 **2. Read the Case Studies**  
-Four written case studies cover crime rates, emergency department waits, effect sizes and population totals. Each sets out its method, its results and what they mean. The figures are synthetic or simplified, so they are examples and not findings.
+Four written case studies cover crime rates, emergency department waits, effect sizes and population totals. Each sets out its method, its results and what they mean. The figures are made up, so they are examples and not findings.
 
 **3. Trace the Data**  
 Case study 4 checks local population totals against the state total, using example figures. Five provenance graphs outline the steps from a source to this catalogue, and the methods page explains how datasets are chosen and how their documentation is assessed.
