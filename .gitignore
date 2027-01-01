@@ -58,4 +58,3 @@ out/
 
 # Git broken backups
 .git-broken-*/
-web/test-results/

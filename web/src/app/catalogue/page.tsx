@@ -23,7 +23,7 @@ export default function CataloguePage() {
           </p>
         </div>
 
-        <CatalogueTable datasets={catalogue.datasets} />
+        <CatalogueTable datasets={catalogue.datasets} domains={catalogue.domains} />
       </div>
     </div>
   );

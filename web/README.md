@@ -22,7 +22,7 @@ A modern, searchable catalogue browser for South Australian and Australian gover
 
 #### Statistical Rigour
 
-- **Statistical Library**: Wilson score intervals for proportions, bootstrap intervals for custom statistics, effect sizes (Cohen's d)
+- **Statistical Library**: Wilson score intervals for proportions, t-intervals for means, bootstrap intervals for custom statistics, effect sizes (Cohen's d)
 - **Demo Analyses** (`/analyses`): 4 written case studies that each show a method on example data
 - **Unit Tests**: Full test coverage for statistical functions verified against reference values
 
@@ -69,6 +69,9 @@ pnpm build
 
 # Start production server
 pnpm start
+
+# Test the catalogue in Google Chrome, while the production server runs
+pnpm test:browser
 ```
 
 ## Tech Stack

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Database, Search, BarChart3, Download, ArrowRight } from 'lucide-react';
 import { HeroDatasets } from '@/components/hero-datasets';
+import { getCatalogueData, getCatalogueHref } from '@/lib/catalogue';
 
 export default function Home() {
   return (
@@ -91,24 +92,13 @@ export default function Home() {
             Data Domains
           </h2>
           <div className="flex flex-wrap gap-3">
-            {[
-              'Health',
-              'Justice',
-              'Education',
-              'Infrastructure',
-              'Environment',
-              'Social Services',
-              'Planning',
-              'Economy',
-              'Demographics',
-              'Governance',
-            ].map((domain) => (
+            {getCatalogueData().domains.map(({ id, name }) => (
               <Link
-                key={domain}
-                href={`/catalogue?domain=${domain.toLowerCase().replace(' ', '-')}`}
+                key={id}
+                href={getCatalogueHref(id)}
                 className="px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-federal-blue hover:text-federal-blue dark:hover:border-federal-blue dark:hover:text-federal-blue transition-colors text-sm font-medium"
               >
-                {domain}
+                {name}
               </Link>
             ))}
           </div>

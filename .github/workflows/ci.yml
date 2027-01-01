@@ -46,3 +46,6 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Test the catalogue in Chrome
+        run: pnpm test:browser

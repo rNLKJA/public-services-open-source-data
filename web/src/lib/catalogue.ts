@@ -11,14 +11,25 @@ export interface Dataset {
   readme_path: string;
 }
 
+export interface Domain {
+  id: string;
+  name: string;
+}
+
 export interface CatalogueData {
   generated: string;
   dataset_count: number;
+  domains: Domain[];
   datasets: Dataset[];
 }
 
 export function getCatalogueData(): CatalogueData {
   return catalogueData as CatalogueData;
+}
+
+/** Link to the catalogue, or to one domain in it. The catalogue page reads the domain from the address. */
+export function getCatalogueHref(domainId?: string): string {
+  return domainId ? `/catalogue?domain=${domainId}` : '/catalogue';
 }
 
 export function formatBytes(bytes: number): string {
