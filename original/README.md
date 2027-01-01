@@ -1,6 +1,6 @@
 # Original Data Catalogue
 
-This directory contains the original curated collection of 94+ South Australian and Australian government datasets, preserved exactly as collected and documented.
+This directory contains the original curated collection of 94+ South Australian and Australian government datasets, preserved as collected and documented, except where people's names are withheld.
 
 ## Structure
 
@@ -29,4 +29,4 @@ This catalogue's contribution is curation, documentation and provenance tracking
 
 ## Compliance
 
-All data is aggregate or de-identified public releases. No individual-level records are included. See the root `COMPLIANCE.md` for detailed privacy, licensing and FAIR principles reasoning.
+All data comes from public releases. Most datasets are totals, but some have one row per person, licence or event. See the root `COMPLIANCE.md` for the list, and for detailed privacy, licensing and FAIR principles reasoning.

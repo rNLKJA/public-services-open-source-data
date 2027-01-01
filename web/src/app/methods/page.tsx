@@ -74,7 +74,8 @@ export default function MethodsPage() {
                 department
               </li>
               <li>
-                <strong>Aggregate or de-identified</strong> — no individual records; see{' '}
+                <strong>Aggregate or de-identified</strong> — no individual records. Some datasets
+                don&apos;t meet this, because they have one row per person, licence or event; see{' '}
                 <Link href="#decision-records" className="text-federal-blue hover:underline">
                   DR-003
                 </Link>
