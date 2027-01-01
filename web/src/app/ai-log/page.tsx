@@ -168,7 +168,7 @@ export default function AILogPage() {
           <div className="bg-slate-50 dark:bg-slate-900/50 rounded-lg p-12 text-center">
             <AlertCircle className="h-12 w-12 text-slate-400 mx-auto mb-4" />
             <p className="text-slate-600 dark:text-slate-400">
-              No AI interactions recorded yet. When you use AI features, they will appear here.
+              No AI interactions recorded yet, because the AI features are planned and not built.
             </p>
           </div>
         ) : (

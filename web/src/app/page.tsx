@@ -19,8 +19,7 @@ export default function Home() {
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
               A curated, sourced collection of South Australian and Australian government datasets
               for public-service research, policy analysis and civic tools. Every dataset traces
-              back to an official government source with licence, retrieval date and field
-              definitions documented.
+              back to an official government source, with its licence and retrieval date documented.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
@@ -64,12 +63,12 @@ export default function Home() {
             <FeatureCard
               icon={<Search className="h-6 w-6" />}
               title="Searchable Catalogue"
-              description="Filter by domain, licence, and temporal coverage to find the datasets you need"
+              description="Filter by domain or licence, or search by name, to find the datasets you need"
             />
             <FeatureCard
               icon={<BarChart3 className="h-6 w-6" />}
               title="Metadata Quality"
-              description="Every dataset includes source, licence, retrieval date, field definitions and known issues"
+              description="Every dataset gives its source, licence and retrieval date, and nearly all give field definitions and known issues"
             />
             <FeatureCard
               icon={<Database className="h-6 w-6" />}
@@ -79,7 +78,7 @@ export default function Home() {
             <FeatureCard
               icon={<Download className="h-6 w-6" />}
               title="Open Access"
-              description="Predominantly CC BY 4.0 licenced data from official government sources"
+              description="Predominantly CC BY 4.0 licensed data from official government sources"
             />
           </div>
         </div>

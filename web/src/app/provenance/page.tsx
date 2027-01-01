@@ -110,7 +110,7 @@ export default function ProvenancePage() {
               {
                 label: 'Licence Documentation',
                 description:
-                  'Crown Copyright with reuse permission from SA Health copyright statement, attribution requirements documented',
+                  'CC BY 4.0 confirmed from the dataset page, attribution requirements documented',
                 date: '2024-07-20',
               },
               {
@@ -207,7 +207,10 @@ export default function ProvenancePage() {
             Attribution Requirements
           </h2>
           <div className="prose prose-slate dark:prose-invert max-w-none text-sm">
-            <p>Every dataset README documents the required attribution. General patterns:</p>
+            <p>
+              LICENSE-DATA.md in the repository says how to credit most of the sources. General
+              patterns:
+            </p>
             <ul>
               <li>
                 <strong>ABS data (CC BY 4.0):</strong> &quot;Source: Australian Bureau of
@@ -220,7 +223,7 @@ export default function ProvenancePage() {
                 material&quot;
               </li>
               <li>
-                <strong>SA Government (CC BY 4.0 or Crown Copyright):</strong> &quot;Source: [Agency
+                <strong>SA Government (CC BY 4.0 or CC BY 3.0 AU):</strong> &quot;Source: [Agency
                 Name]&quot; or as specified in the agency&apos;s copyright statement
               </li>
               <li>
@@ -262,7 +265,7 @@ function ProvenanceGraph({
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-1">
             {title}
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-500 font-mono">{datasetId}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 font-mono">{datasetId}</p>
         </div>
       </div>
 
@@ -295,7 +298,7 @@ function ProvenanceGraph({
                     </a>
                   )}
                 </h3>
-                <span className="text-sm text-slate-500 dark:text-slate-500 font-mono whitespace-nowrap">
+                <span className="text-sm text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap">
                   {step.date}
                 </span>
               </div>

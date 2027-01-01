@@ -31,17 +31,17 @@ export default function MethodsPage() {
               </li>
               <li>
                 <strong>South Australian Government agencies</strong> — SA Health, SA Police, DEW,
-                DIT, CBS, EPA, PIRSA; mix of CC BY 4.0 and Crown Copyright with reuse permissions
+                DIT, CBS, EPA, PIRSA; mostly CC BY 4.0, with some CC BY 3.0 AU
               </li>
               <li>
                 <strong>Federal agencies</strong> — AIHW, Productivity Commission,
-                Attorney-General&apos;s Department, NIAA; predominantly CC BY 4.0
+                Attorney-General&apos;s Department; predominantly CC BY 4.0
               </li>
             </ul>
             <p>
-              Every dataset includes a README with: source URL, retrieval date, licence verbatim
-              from the source, field definitions, temporal coverage, and known limitations. No
-              unofficial or unattributed data is included.
+              Every dataset includes a README with its source, licence and retrieval date. Nearly
+              all give field definitions and known limitations, and most state the years that the
+              data covers. No unofficial or unattributed data is included.
             </p>
             <p>
               <Link href="/provenance" className="text-federal-blue hover:underline font-medium">
@@ -114,12 +114,12 @@ export default function MethodsPage() {
                 (name, domains, licence, temporal coverage, file count, README path)
               </li>
               <li>
-                <strong>Timeliness</strong> — days since last data update; datasets with data from
-                the current or previous year are considered current
+                <strong>Timeliness</strong> — the last year that the data covers. Datasets with data
+                from the current or previous year are considered current
               </li>
               <li>
-                <strong>Documentation</strong> — presence of field definitions, provenance, and
-                known limitations in the README
+                <strong>Documentation</strong> — whether the catalogue records a README and a
+                licence. The README&apos;s content isn&apos;t checked
               </li>
             </ul>
             <p>
@@ -141,7 +141,7 @@ export default function MethodsPage() {
             </h2>
           </div>
           <div className="prose prose-slate dark:prose-invert max-w-none">
-            <p>All quantitative results shown on this site include uncertainty quantification:</p>
+            <p>The demo analyses and the quality dashboard use these methods:</p>
             <ul>
               <li>
                 <strong>Proportions</strong> — Wilson score intervals (95% confidence), more
@@ -152,18 +152,16 @@ export default function MethodsPage() {
                 (10,000 resamples, seeded for reproducibility)
               </li>
               <li>
-                <strong>Comparative analyses</strong> — effect sizes (Cohen&apos;s d) reported
-                alongside p-values
+                <strong>Comparative analyses</strong> — effect sizes (Cohen&apos;s d)
               </li>
             </ul>
             <p>
-              Sample sizes (n) are stated for every estimate. Seeds are fixed and displayed for
-              reproducibility. Statistical helper functions are unit-tested against reference values
-              from scipy (Python) and R.
+              Seeds are fixed and displayed for reproducibility. The statistical helper functions
+              are unit-tested.
             </p>
             <p>
               <Link href="/analyses" className="text-federal-blue hover:underline font-medium">
-                View demo analyses with full uncertainty →
+                View the demo analyses →
               </Link>
             </p>
           </div>

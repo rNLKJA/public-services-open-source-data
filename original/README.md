@@ -5,21 +5,19 @@ This directory contains the original curated collection of 94+ South Australian 
 ## Structure
 
 - **`datasets/`** — 94+ dataset folders, each containing:
-  - Raw data files (CSV, Excel, GeoJSON)
-  - `README.md` with source, licence, retrieval date, field definitions, coverage period and known issues
-  - `PROVENANCE.md` tracing the data lineage back to official government sources
-- **`analysis-ready/`** — Worked examples joining multiple datasets for specific research questions
+  - Raw data files (CSV, Excel, GeoJSON), except in a few folders that only link to the source or hold a report
+  - `README.md` with source, licence and retrieval date. Nearly all give field definitions and known issues, and most state the years covered
+- **`analysis-ready/`** — One worked example, on school-zone speed limits and expiation notices, with its method and caveats
 - **`scripts/`** — Small query helpers for live government APIs referenced in the datasets
 - **`CATALOGUE.md`** — Full listing of all 94+ datasets with descriptions
 
 ## How to Use
 
-Each dataset folder is self-contained and documented. To use a dataset:
+Each dataset folder has its own documentation. To use a dataset:
 
 1. Read its `README.md` for source, licence, field definitions and known issues
-2. Check `PROVENANCE.md` for the complete data lineage
-3. Review the licence terms (predominantly CC BY 4.0, some Crown Copyright with reuse permissions)
-4. Cite the original government source as documented
+2. Review the licence terms (all CC BY, mostly version 4.0)
+3. Cite the original government source as documented
 
 ## How to Cite
 
