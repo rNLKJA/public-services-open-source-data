@@ -288,7 +288,7 @@ test.describe('Showcase: Workflow Recordings', () => {
     const everything = await count.innerText();
     const domainFilter = page.getByRole('combobox').first();
     await pointAt(page, domainFilter);
-    await domainFilter.selectOption('health');
+    await domainFilter.selectOption('environment');
     await expect(count).not.toHaveText(everything);
     const oneDomain = await count.innerText();
     await humanWait(page, 2500);
