@@ -1,6 +1,6 @@
 # Roadmap
 
-## Completed (Upgrade: Career-Aligned)
+## Completed
 
 - ✅ Statistical rigour library (Wilson intervals, bootstrap CIs, Cohen's d)
 - ✅ Data quality dashboard with completeness, timeliness, documentation metrics
@@ -42,9 +42,8 @@ The AI client library (`src/lib/ai/`) is complete with:
    - Track human decisions (accepted/edited/rejected)
 5. `/ai-log` page currently shows empty state correctly but will remain empty until features integrated
 
-### Evaluation Harness (Critical for ML Engineer Positioning)
-**Status**: Not started  
-**Required by**: Upgrade standard section 4
+### Evaluation Harness
+**Status**: Not started
 
 Build a comparison harness for dataset recommendation:
 - **Baseline**: Rule-based recommender using keyword matching on domains/descriptions
@@ -54,7 +53,7 @@ Build a comparison harness for dataset recommendation:
 - **Output**: Side-by-side results table with 95% Wilson CIs for precision/recall
 - **Export**: CSV download for external analysis
 
-This harness fulfills the "LLM-eval showcase" requirement and demonstrates:
+**Design aims:**
 - Experimental design (paired comparisons, fixed test set)
 - Rigorous evaluation (metrics with uncertainty)
 - Cost-benefit transparency (accuracy vs. latency vs. cost tradeoffs)
