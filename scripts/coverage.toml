@@ -1,0 +1,119 @@
+# Which words in each dataset's README state the years that its data covers.
+#
+# catalogue_builder.py reads the years from these words and from nothing else, because a README
+# also gives download dates, publication dates and the years of other datasets.
+#
+# To add or change an entry, read the whole README and copy its words exactly, from one line each:
+# - Use what it says about the data in this folder, not about older or newer data at the source.
+# - Where tables cover different years, the words must give the earliest and the latest.
+# - Where the README gives no years for the data, use [] and the site shows "Not stated".
+
+au-alcohol-other-drug-treatment-services = ['Client-count tables span financial years 2013-14 to 2024-25']
+au-ambulance-services-performance = ['covering the 2024-25 reporting year, with back-series to 2015-16']
+au-births-deaths-marriages-registrations = ['by state/territory and sex, 1971-2024']
+au-building-approvals = ['Value of non-residential building approved, monthly, July 1970 – May 2026']
+au-child-protection-services = ['tables run 2015-16 to 2024-25, and tables 16A.40 and 16A.41 start in 2014-15']
+au-childhood-immunisation-coverage-rates = ['covering reporting years 2011–12 to 2016–17']
+au-consumer-credit-licensing = ['this is the 2 July 2026 snapshot']
+au-coroners-court-statistics = ['covering the 2024-25 reporting year, with a 10-year back-series to 2015-16']
+au-cost-of-living-cpi = ['spanning October 2017 to May 2026']
+au-criminal-courts-sentencing-outcomes = ['Table 39 alone carries a longer back-series (2010-11 to 2024-25)']
+au-cultural-venue-attendance = ['Reference period: 2021-22 financial year']
+au-cybercrime-victimisation-survey = ['a 2024-vs-2025 comparison on most measures']
+au-disaster-recovery-payments-by-lga = ['14 February 2019 to 16 April 2026']
+au-employer-gender-pay-gaps = ['the current 2024-25 edition', "the prior year's (2023-24) comparison figures"]
+au-family-domestic-sexual-violence-statistics = ['AIC National Homicide Monitoring Program 1989-90 to 2024-25']
+au-federal-election-results = ['certified results for the **2025 Australian federal election**']
+# The README describes the converted tables. Trade tables in the raw workbook start in 1989-90.
+au-fisheries-aquaculture-statistics = ['National, financial years 1998-99 to 2024-25']
+au-historical-disaster-events = ['673 recorded disaster/major-incident events, 1622 to 2014']
+au-industrial-disputes-working-days-lost = ['Mar 1985 - Mar 2026']
+au-labour-force-statistics = ['underlying series run **February 1978 to May 2026**']
+au-legal-assistance-services = ['a 2022-23 to 2024-25 back-series on every table']
+au-migrant-settlement-statistics = ['All of Australia, 1 January 2016 - 31 December 2025']
+# A live register. The README gives no range for the determination or agreement dates.
+au-native-title-determinations = []
+au-ndis-participants-by-lga = ['every quarter published from 31 December 2021 through 31 March 2026']
+au-notifiable-data-breaches-statistics = ['Only the current (July–December 2025) reporting period is included']
+# Monthly files to July 2016, then one snapshot in 2026 and nothing in between.
+au-organ-donor-register-statistics = ['published monthly from January 2007', 'A single current snapshot ("as at 31 May 2026")']
+au-personal-fraud-survey = ['time series 2014–15 through 2024–25']
+au-plantation-forestry-statistics = ['financial years 1938-39 to 2024-25 depending on measure']
+au-prisoners-in-australia = ['a few tables are 2016–2025 time series']
+au-regional-population-estimates = ['for every LGA in Australia, every year from 2001 to 2025']
+au-small-scale-renewable-installations = ['by postcode and month, back to 2001', '**Data as at:** 31 May 2026']
+au-specialist-homelessness-services = ['Time series mostly spans 2011–12 to 2024–25']
+au-state-territory-greenhouse-gas-inventory = ['National, by financial year (1989-90 to 2023-24)']
+# A list of links. The README gives an edition for some of them, but no years for the data.
+au-suburbs-councils = []
+au-threatened-species-ecological-communities = ['extracted 6 February 2026', 'extracted 20 March 2026']
+au-tourism-satellite-account = ['This edition covers financial years 2016-17 to 2023-24']
+au-veteran-population-by-lga = ['one point-in-time DVA publication (as at 2 January 2026)']
+au-waste-resource-recovery = ['National, covering financial years 2006-07 to 2022-23']
+au-work-health-safety-jurisdictional-comparison = ['for 2018-19 through 2023-24p']
+au-youth-justice-supervision-statistics = ['the longest trend tables run from 2015–16 to 2024–25']
+# The period that the timetable is valid for.
+sa-adelaide-metro-gtfs = ['the mirrored feed is valid **3 July 2026 – 11 October 2026**']
+sa-adelaide-metro-patronage = ['covering the most recent published quarter (October–December 2025)']
+sa-aged-care-services = ['snapshot as at 30 June 2025, plus 2024-25 Australian Government funding by service']
+sa-apprenticeships-traineeships = ['full calendar year 2025 for Commencements and Completions, and the 2026-04-01 snapshot for In-training']
+# 1975 is the first issue year among the boat licences that were current in 2025.
+sa-boat-registrations-and-licences = ['grouped by the calendar year each licence was originally issued and by holder gender, 1975 to 2025']
+sa-climate-station-data = ["Each station's data covers **1 January 2016 to 31 December 2025**"]
+sa-concessions-cost-of-living-support = ['actual resources on record cover FY2015-16 to FY2017-18']
+sa-container-deposit-scheme = ['Container-return counts and compliance/inspection data run FY2005-06 to FY2019-20']
+sa-courts-at-a-glance = ['the 2024-25 file spans 2020-21 through 2024-25']
+sa-crime-statistics = ['1 July 2010 to 31 March 2026']
+sa-dogs-and-cats-online-data = ['the Incidents table separately covers financial years "bef 30 Jun 2018" through 2024/25']
+sa-driver-screening-tests = ['Statewide, financial years 2012-13 to 2024-25']
+sa-education-workforce = ['Financial years 2014 through 2025']
+sa-emergency-services-volunteers = ['1 June snapshots, 2012 to 2017']
+sa-epa-air-quality-monitoring = ['full calendar-year 2025 gaseous, particle and meteorology data']
+sa-equal-opportunity-complaint-statistics = ['covering financial years 2009-10 through 2023-24 depending on the table']
+sa-expiation-notices = ['2012-07-01 onward', '2025-26 (partial, data current to ~May 2026)']
+sa-foi-statistics = ['Number of applications received, by year, by sector, since 1991', '(through 2024-25)']
+# A current register. The README doesn't say when the areas were declared.
+sa-groundwater-prohibition-areas = []
+sa-health-ed-performance = ['2007-08 to 2017-18 (median wait time)']
+sa-health-elective-surgery = ['financial years 2007-08 to 2017-18']
+sa-heritage-places = ['The listing dates run from 24 July 1980 to 30 April 2026']
+sa-icac-corruption-oversight-statistics = ['| 2013-14 to 2022-23 |']
+sa-ict-investment-and-workforce = ['Financial years 2009-10, 2011-12 and 2013-14']
+sa-land-division-applications = ['1 November 1989 onward']
+sa-local-government-elections = ['Elector roll counts and representation by council (2010–2022 trend']
+sa-local-government-finances = ['each a 10-year annual time series (2015-16 to 2024-25']
+# Current boundaries and zones. The README says only that the zones were proclaimed in 2012.
+sa-marine-park-zoning = []
+sa-mental-health-services = ['each a financial-year time series (2013-14 to 2017-18)']
+sa-metro-median-house-sales = ['the four 2014 quarters were recovered', 'March quarter 2015 through March quarter 2026']
+sa-mfs-fire-service-incidents = ['107,154 incident records from 1 July 2018 to 30 June 2023']
+# A live register. The README gives no range for the application or grant dates.
+sa-mineral-tenements = []
+# The README's years are for a map layer that isn't kept here. For the lookup table that is kept,
+# it gives only a last-modified date.
+sa-native-vegetation-floristic-areas = []
+sa-notifiable-conditions-surveillance = ['YTD 2026 alongside YTD-and-full-year totals for 2025, 2024, 2023, 2022 and 2021']
+# The years in which the licences on the register were granted.
+sa-occupational-licences = ['spans 1900 to 2018']
+sa-ombudsman-complaint-statistics = ['2021-22 to 2024-25 (by-year tables)']
+# A live map layer. The README gives no date that it is as at.
+sa-planning-zones = []
+# Projections, so the years run past the present.
+sa-population-projections = ['total population, 2016 to 2041']
+sa-primary-industries-scorecard = ['Statewide, financial years 2016-17 through 2020-21']
+sa-private-rental-report = ['only the **most recent quarter** (March quarter 2026']
+sa-public-library-statistics = ['(1 July 2022 – 30 June 2023), with five-year national comparative context back to 2018-19']
+sa-public-sector-executive-employment = ['periods ranging from 2011-12 to 2024-25 depending on the agency']
+sa-residential-tenancy-bonds = ['Statewide South Australia, financial years 2015-16 to 2017-18']
+sa-retirement-villages-register = ['Statewide register as at the 2023 edition']
+sa-road-crash-data = ['Rolling 5-year extract, 2020-01-01 to 2024-12-31']
+sa-sacat-case-statistics = ['Financial years 2020-21, 2021-22 and 2022-23']
+# A live list. The README gives no date that it is as at.
+sa-school-locations = []
+sa-screening-clearance-processing-timeframes = ['Financial years 2013-14 to 2017-18']
+sa-social-housing = ['Financial years 2019-20 and 2020-21']
+sa-state-government-finances = ['each a 10-year annual time series (2015-16 to 2024-25']
+sa-tourism-visitor-statistics = ['is the 12 months to 30 June 2007', 'quarterly rolling-year-end series, June 2007 to March 2017']
+sa-vehicle-registrations-and-licences = ['34 distinct quarters, Q3 2017 to Q4 2025']
+sa-waste-levy-rates = ["from the levy's introduction on 1 July 1994 through to the rate current for 2023-24"]
+sa-water-quality = ['for the 12 months to 30 April 2026']

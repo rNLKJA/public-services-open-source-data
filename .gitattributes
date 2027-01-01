@@ -1,0 +1,2 @@
+# Check the data files out exactly as they are stored, so that their sizes match catalogue.json
+original/datasets/** -text

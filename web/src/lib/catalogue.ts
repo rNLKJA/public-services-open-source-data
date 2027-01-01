@@ -29,10 +29,28 @@ export function formatBytes(bytes: number): string {
   return `${Math.round((bytes / Math.pow(k, i)) * 10) / 10} ${sizes[i]}`;
 }
 
+/**
+ * Name the Creative Commons Attribution licence in a README's licence line, such as "CC BY 3.0 AU".
+ * Some lines mention another licence further on, so the first one counts.
+ */
+function getAttributionLicence(licence: string): string | undefined {
+  const mention = licence.match(
+    /(?:CC[ -]BY|Creative Commons (?:Australia )?Attribution|creativecommons\.org\/licenses\/by)([\s–-]*(?:N[CD]|SA|Non[ -]?Commercial|No[ -]?Deriv\w*|Share[ -]?Alike)\b)?/i
+  );
+  // No such licence, or one with more conditions, such as CC BY-NC
+  if (!mention || mention[1]) return undefined;
+
+  const version = licence.match(
+    /(?:CC[ -]BY[ -]|Creative Commons Attribution |creativecommons\.org\/licenses\/by\/)(\d\.\d)( AU\b| Australia\b|\/au)?/i
+  );
+  return version ? `CC BY ${version[1]}${version[2] ? ' AU' : ''}` : 'CC BY (see README)';
+}
+
 export function getLicenceBadge(licence: string): { short: string; color: string } {
-  if (licence.includes('CC BY 4.0') || licence.includes('Creative Commons Attribution 4.0')) {
+  const attributionLicence = getAttributionLicence(licence);
+  if (attributionLicence) {
     return {
-      short: 'CC BY 4.0',
+      short: attributionLicence,
       color: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400',
     };
   }

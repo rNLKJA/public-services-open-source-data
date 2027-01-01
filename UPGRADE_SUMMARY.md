@@ -55,15 +55,15 @@ This upgrade adds career-aligned enhancements demonstrating statistical rigour, 
 
 **Features:**
 - Completeness: metadata field coverage (6 required fields)
-- Timeliness: days since last update, current/stale classification
-- Documentation: presence of field defs, provenance, limitations
+- Timeliness: last year that the data covers, current/old classification
+- Documentation: whether the catalogue records a README and a licence
 - Aggregate metrics across 94 datasets
 - Decision records with context, options, retrospective
 
 **Metrics computed:**
-- Avg completeness: ~95%
-- Current datasets: 94/94
-- Avg doc score: ~95%
+- Avg completeness: 98.6% (8 READMEs don't state the years that their data covers)
+- Current datasets: 21/94 (data from 2026 or later, as at 1 January 2027)
+- Avg doc score: 100%
 
 ### 3. Provenance & Transparency
 

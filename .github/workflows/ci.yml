@@ -41,5 +41,8 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Test the catalogue builder
+        run: python3 ../scripts/test_catalogue_builder.py
+
       - name: Build
         run: pnpm build

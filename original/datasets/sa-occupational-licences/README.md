@@ -38,7 +38,7 @@ Two source families are merged here:
 | `jurisdiction_code` / `act` / `jurisdiction_desc` | The source's 3-4 letter licence-family code, decoded into the governing Act name and a plain-English description (see table above) |
 | `entity_type_code` / `entity_type_desc` | `P` = individual person (174,615 records, 89.7%), `CO` = body corporate/company (19,997), `IN` = incorporated association (8) — labels for `CO`/`IN` are a reasonable reading of the source's own two-letter code, not confirmed against an official dictionary |
 | `licensee_name` | **Redacted to a fixed marker for every `P` (individual person) record — see "Privacy check" below.** Left as published for `CO`/`IN` (organisation) records |
-| `date_granted` | Date the licence/registration was originally granted, ISO `YYYY-MM-DD` (spans 1930s to 2018) |
+| `date_granted` | Date the licence/registration was originally granted, ISO `YYYY-MM-DD` (spans 1900 to 2018). Only 18 of the dates are before 1930, and 12 of those are 1 January 1901 |
 | `licence_status_code` / `licence_status_desc` | `L`, `C`, `SR`, `SP` — see "Code decoding" below for how these were interpreted |
 | `address_suburb` / `address_postcode` / `address_state` | Licensee's registered service address, **generalised to suburb/postcode/state only — street number, street name and PO box detail are dropped for every record**, see "Privacy check" |
 | `has_conditions` | Whether this licence carries one or more standing conditions (see `occupational_licence_conditions.csv`) |
