@@ -1,9 +1,14 @@
 @import 'tailwindcss';
 
+/* Dark styles follow the class that the theme button sets, not the computer's own setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   /* Civic data infrastructure palette */
   --color-sa-red: #cf1c28;
   --color-federal-blue: #0052a5;
+  /* As text, federal blue needs a lighter shade on the dark backgrounds */
+  --text-color-federal-blue: var(--federal-blue-text);
   --color-slate-50: #f8fafc;
   --color-slate-100: #f1f5f9;
   --color-slate-200: #e2e8f0;
@@ -39,6 +44,7 @@
     --border: var(--color-slate-200);
     --accent: var(--color-federal-blue);
     --accent-foreground: white;
+    --federal-blue-text: #0052a5;
   }
 
   .dark {
@@ -49,6 +55,7 @@
     --border: var(--color-slate-800);
     --accent: var(--color-federal-blue);
     --accent-foreground: white;
+    --federal-blue-text: #60a5fa;
   }
 
   body {
