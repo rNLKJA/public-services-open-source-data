@@ -1,20 +1,20 @@
 import { wilsonInterval, meanInterval, cohensD, formatCI } from '@/lib/stats/confidence-intervals';
 import { BarChart3, TrendingUp, AlertTriangle } from 'lucide-react';
 
+// Every figure on this page is made up, so none of them stands beside a real place or agency
 export default function AnalysesPage() {
-  // Demo analysis 1: Crime rates by LGA (synthetic data for illustration)
-  const crimeAnalysis = {
-    adelaide: ratePerThousand(2847, 25403), // Offences, population
-    portAdelaideEnfield: ratePerThousand(3521, 119263),
-    n: 70, // SA LGAs
-  };
-  const rateRatio = crimeAnalysis.adelaide.rate / crimeAnalysis.portAdelaideEnfield.rate;
+  // Demo analysis 1: Crime rates in two areas
+  const areaA = { offences: 2800, residents: 25000 };
+  const areaB = { offences: 3600, residents: 120000 };
+  const rateA = ratePerThousand(areaA.offences, areaA.residents);
+  const rateB = ratePerThousand(areaB.offences, areaB.residents);
+  const rateRatio = rateA.rate / rateB.rate;
 
-  // Demo analysis 2: Health service wait times (synthetic)
+  // Demo analysis 2: Health service wait times
   const edAnalysis = {
-    seen4h: 8234,
+    seen4h: 8200,
     total: 10000,
-    proportionCI: wilsonInterval(8234, 10000),
+    proportionCI: wilsonInterval(8200, 10000),
   };
   const edSummary = formatCI(
     edAnalysis.proportionCI.estimate,
@@ -49,24 +49,24 @@ export default function AnalysesPage() {
               <strong className="font-semibold">Illustrative Showcases Only</strong>
               <p className="mt-2">
                 These analyses demonstrate methodological approach and uncertainty quantification.
-                Data values are synthetic or simplified aggregates—not research claims. Real
-                analyses would use full datasets, validate assumptions, adjust for confounders, and
-                undergo peer review.
+                All of the figures are made up. They don&apos;t describe any real place, hospital or
+                agency, and they aren&apos;t research claims. Real analyses would use full datasets,
+                validate assumptions, adjust for confounders, and undergo peer review.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Analysis 1: Crime Rates by LGA */}
+        {/* Analysis 1: Crime Rates by Area */}
         <section className="mb-16">
           <div className="flex items-start gap-3 mb-6">
             <BarChart3 className="h-6 w-6 text-federal-blue mt-1" />
             <div>
               <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
-                Case Study 1: Crime Rates by LGA
+                Case Study 1: Crime Rates by Area
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Joining SA crime statistics with ABS population estimates
+                Joining offence counts with population estimates
               </p>
             </div>
           </div>
@@ -77,12 +77,11 @@ export default function AnalysesPage() {
             </h3>
             <div className="prose prose-slate dark:prose-invert max-w-none text-sm mb-6">
               <p>
-                <strong>Question:</strong> Do crime rates differ significantly between Adelaide CBD
-                and Port Adelaide Enfield?
+                <strong>Question:</strong> Do crime rates differ significantly between Area A, a
+                city centre, and Area B, a larger suburb?
               </p>
               <p>
-                <strong>Datasets:</strong> SA Police crime statistics (offence counts by LGA) + ABS
-                3218.0 Regional Population (ERP by LGA)
+                <strong>Datasets:</strong> Offence counts by area + population estimates by area
               </p>
               <p>
                 <strong>Method:</strong> Compute offence rate per 1,000 population, with a Wilson
@@ -90,24 +89,26 @@ export default function AnalysesPage() {
                 difference.
               </p>
               <p>
-                <strong>Sample:</strong> n = {crimeAnalysis.n} SA LGAs, year 2023
+                <strong>Sample:</strong> {areaA.offences.toLocaleString()} offences among{' '}
+                {areaA.residents.toLocaleString()} residents in Area A, and{' '}
+                {areaB.offences.toLocaleString()} among {areaB.residents.toLocaleString()} in Area B
               </p>
             </div>
 
             <div className="space-y-4 mb-6">
               <ResultRow
-                label="Adelaide (CBD)"
-                value={crimeAnalysis.adelaide.rate.toFixed(1)}
+                label="Area A"
+                value={rateA.rate.toFixed(1)}
                 unit="per 1,000 pop"
-                ci={crimeAnalysis.adelaide.ci}
-                interpretation="High-density area with commercial activity"
+                ci={rateA.ci}
+                interpretation="High-density city centre with commercial activity"
               />
               <ResultRow
-                label="Port Adelaide Enfield"
-                value={crimeAnalysis.portAdelaideEnfield.rate.toFixed(1)}
+                label="Area B"
+                value={rateB.rate.toFixed(1)}
                 unit="per 1,000 pop"
-                ci={crimeAnalysis.portAdelaideEnfield.ci}
-                interpretation="Larger suburban LGA with mixed residential/industrial"
+                ci={rateB.ci}
+                interpretation="Larger suburban area with homes and industry"
               />
             </div>
 
@@ -116,12 +117,11 @@ export default function AnalysesPage() {
                 Interpretation
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                Adelaide CBD shows a higher reported offence rate (
-                {crimeAnalysis.adelaide.rate.toFixed(1)} vs{' '}
-                {crimeAnalysis.portAdelaideEnfield.rate.toFixed(1)} per 1,000). It is{' '}
-                {rateRatio.toFixed(1)} times as high, and the two intervals don&apos;t overlap.
-                However, CBD rates are inflated by daytime population (workers, visitors) not
-                captured in ERP. A fairer comparison would use daytime population or restrict to
+                Area A shows a higher reported offence rate ({rateA.rate.toFixed(1)} vs{' '}
+                {rateB.rate.toFixed(1)} per 1,000). It is {rateRatio.toFixed(1)} times as high, and
+                the two intervals don&apos;t overlap. However, a city centre&apos;s rate is inflated
+                by its daytime population (workers, visitors), which estimates of residents
+                don&apos;t count. A fairer comparison would use daytime population or restrict to
                 residential offences.
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function AnalysesPage() {
                 Case Study 2: Emergency Department Performance
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                SA Health ED wait times with uncertainty
+                Waiting times at an example hospital group, with uncertainty
               </p>
             </div>
           </div>
@@ -148,19 +148,19 @@ export default function AnalysesPage() {
             </h3>
             <div className="prose prose-slate dark:prose-invert max-w-none text-sm mb-6">
               <p>
-                <strong>Question:</strong> What proportion of SA ED patients are seen within 4
-                hours?
+                <strong>Question:</strong> What proportion of emergency department patients are seen
+                within 4 hours?
               </p>
               <p>
-                <strong>Dataset:</strong> SA Health ED performance metrics, Q2 2024
+                <strong>Dataset:</strong> Emergency department counts for the hospital group
               </p>
               <p>
                 <strong>Method:</strong> Wilson score interval for binomial proportion (patients
                 seen ≤ 4h / total presentations)
               </p>
               <p>
-                <strong>Sample:</strong> n = {edAnalysis.total.toLocaleString()} presentations
-                across 7 major public hospitals
+                <strong>Sample:</strong> n = {edAnalysis.total.toLocaleString()} presentations in
+                one quarter
               </p>
             </div>
 
@@ -170,7 +170,7 @@ export default function AnalysesPage() {
                 value={(edAnalysis.proportionCI.estimate * 100).toFixed(1) + '%'}
                 unit={`(${edAnalysis.seen4h.toLocaleString()}/${edAnalysis.total.toLocaleString()})`}
                 ci={edSummary}
-                interpretation="Exceeds national target of 80%"
+                interpretation="Above the example target of 80%"
               />
             </div>
 
@@ -179,14 +179,14 @@ export default function AnalysesPage() {
                 Interpretation
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-                {edSummary} of patients were seen within 4 hours in Q2 2024. The confidence interval
-                is narrow due to large sample size (n = 10,000). Performance exceeds the national
-                benchmark of 80%, though this aggregates across triage categories—Category 1
-                (life-threatening) and Category 5 (non-urgent) have different targets.
+                {edSummary} of patients were seen within 4 hours. The confidence interval is narrow
+                due to large sample size (n = {edAnalysis.total.toLocaleString()}). The whole
+                interval is above the example target of 80%, but the figure combines every triage
+                category, and life-threatening and non-urgent cases have different targets.
               </p>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                <strong>Limitation:</strong> Excludes private hospitals; wait times vary by time of
-                day, day of week, and season (winter surge).
+                <strong>Limitation:</strong> One overall figure hides how waiting times vary by time
+                of day, day of the week and season (winter surge).
               </p>
             </div>
           </div>
@@ -278,7 +278,7 @@ export default function AnalysesPage() {
                 Case Study 4: Data Consistency Checks
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Do LGA-level totals reconcile with state totals?
+                Do area totals reconcile with the state total?
               </p>
             </div>
           </div>
@@ -289,43 +289,44 @@ export default function AnalysesPage() {
             </h3>
             <div className="prose prose-slate dark:prose-invert max-w-none text-sm mb-6">
               <p>
-                <strong>Question:</strong> When summing LGA-level population estimates, do we
-                recover the published state total?
+                <strong>Question:</strong> When summing the population estimates for every area in
+                an example state, do we recover the published state total?
               </p>
               <p>
-                <strong>Datasets:</strong> ABS 3218.0 Regional Population (LGA series) + ABS 3101.0
-                National Population (state series)
+                <strong>Datasets:</strong> Population estimates by area + a separate series of state
+                totals
               </p>
               <p>
-                <strong>Method:</strong> Sum ERP across all SA LGAs; compare to published SA total.
-                Report difference and % discrepancy.
+                <strong>Method:</strong> Sum the estimates across all 50 areas; compare to the
+                published state total. Report difference and % discrepancy.
               </p>
               <p>
-                <strong>Expected result:</strong> Close match (within rounding) if geography
-                definitions are aligned
+                <strong>Expected result:</strong> Close match if geography definitions are aligned.
+                Each area is rounded to the nearest 10 people, so rounding can move the sum of 50
+                areas by up to 250.
               </p>
             </div>
 
             <div className="space-y-4 mb-6">
               <ResultRow
-                label="Sum of LGA estimates"
-                value="1,820,450"
+                label="Sum of area estimates"
+                value="999,980"
                 unit="persons"
-                ci="(70 LGAs, June 2023)"
-                interpretation="Sum of all local government areas"
+                ci="(50 areas)"
+                interpretation="Sum of every area in the state"
               />
               <ResultRow
-                label="Published SA total"
-                value="1,820,472"
+                label="Published state total"
+                value="1,000,000"
                 unit="persons"
-                ci="(ABS 3101.0, June 2023)"
-                interpretation="State-level estimate from national series"
+                ci="(separate series)"
+                interpretation="State-level estimate from the separate series"
               />
               <ResultRow
                 label="Discrepancy"
-                value="22"
-                unit="persons (0.001%)"
-                ci="Within rounding error"
+                value="20"
+                unit="persons (0.002%)"
+                ci="Within rounding error (up to 250)"
                 interpretation="Excellent consistency"
               />
             </div>
@@ -336,10 +337,9 @@ export default function AnalysesPage() {
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-400">
                 Cross-dataset consistency checks validate that datasets can be safely joined and
-                compared. A large discrepancy would signal: (1) misaligned geographies (e.g., LGA
+                compared. A large discrepancy would signal: (1) misaligned geographies (e.g., area
                 boundaries changed), (2) different estimation methods, or (3) data quality issues.
-                Here, the 0.001% difference is negligible—likely due to rounding in the published
-                tables.
+                Here, the 0.002% difference is negligible, and rounding can explain all of it.
               </p>
             </div>
           </div>
