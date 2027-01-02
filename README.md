@@ -53,6 +53,7 @@ public-services-open-source-data/
 ├── scripts/                   # Data processing scripts
 │   ├── catalogue_builder.py  # Generates catalogue.json from dataset READMEs and files
 │   ├── coverage.toml         # The words in each README that state the years covered
+│   ├── domains.toml          # What each domain covers, and the domains of each dataset
 │   └── hero_datasets.py      # Generates featured datasets for web app
 └── web/                       # Next.js web application
     ├── src/

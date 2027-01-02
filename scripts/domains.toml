@@ -1,0 +1,137 @@
+# Which domains each dataset belongs to, and what each domain covers.
+#
+# catalogue_builder.py takes the domains from this file and from nothing else, because a README
+# also names departments, rejected sources and other datasets.
+#
+# To add or change an entry, read the whole README and go by what the data is about:
+# - Give one domain. Add a second, after the main one, only if people who look there would miss
+#   the dataset otherwise.
+# - Who publishes the data doesn't count. Neither does a breakdown: a table of patients by age or
+#   by council is about health, not about demographics.
+
+# The names that the site shows, in the order of the links on the home page
+[names]
+# Hospitals, ambulances, disease, immunisation, mental health, drug treatment, organ donation,
+# injury at work, safe drinking water
+health = 'Health'
+# Police, courts, tribunals, prisons, crime and its victims, fines, discrimination, legal help,
+# fire services and the State Emergency Service
+justice = 'Justice'
+# Schools, teachers, vocational training, apprenticeships, literacy and lifelong learning
+education = 'Education'
+# Roads, public transport, vehicles and boats and their licences, energy supply, government
+# technology
+infrastructure = 'Infrastructure'
+# Air, water, climate, disasters, waste, emissions, plants and animals, protected nature
+environment = 'Environment'
+# Help for people and communities: child protection, disability, aged care, homelessness, social
+# housing, family violence, veterans, concessions, relief payments, libraries and cultural life
+social = 'Social Services'
+# How land is used and who has rights to it: zones, land division, building approvals, heritage,
+# native title, boundaries of suburbs and councils
+planning = 'Planning'
+# Prices, work and pay, businesses, occupations and their licences, home sales and rents,
+# government finances, and industries such as tourism, farming, fishing, forestry and mining
+economy = 'Economy'
+# How many people live where and who they are: births, deaths, marriages, migration, projections,
+# profiles of an area
+demographics = 'Demographics'
+# How government runs: elections, councils, public money and staff, freedom of information,
+# complaints about agencies, integrity, privacy
+governance = 'Governance'
+
+[datasets]
+au-alcohol-other-drug-treatment-services = ['health']
+au-ambulance-services-performance = ['health']
+au-births-deaths-marriages-registrations = ['demographics']
+au-building-approvals = ['planning']
+au-child-protection-services = ['social']
+au-childhood-immunisation-coverage-rates = ['health']
+au-consumer-credit-licensing = ['economy']
+au-coroners-court-statistics = ['justice']
+au-cost-of-living-cpi = ['economy']
+au-criminal-courts-sentencing-outcomes = ['justice']
+au-cultural-venue-attendance = ['social']
+au-cybercrime-victimisation-survey = ['justice']
+au-disaster-recovery-payments-by-lga = ['social', 'environment']
+au-employer-gender-pay-gaps = ['economy']
+au-family-domestic-sexual-violence-statistics = ['social', 'justice']
+au-federal-election-results = ['governance']
+au-fisheries-aquaculture-statistics = ['economy']
+au-historical-disaster-events = ['environment']
+au-industrial-disputes-working-days-lost = ['economy']
+au-labour-force-statistics = ['economy']
+au-legal-assistance-services = ['justice']
+au-migrant-settlement-statistics = ['demographics']
+au-native-title-determinations = ['planning', 'justice']
+au-ndis-participants-by-lga = ['social']
+au-notifiable-data-breaches-statistics = ['governance']
+au-organ-donor-register-statistics = ['health']
+au-personal-fraud-survey = ['justice']
+au-plantation-forestry-statistics = ['economy']
+au-prisoners-in-australia = ['justice']
+au-regional-population-estimates = ['demographics']
+au-small-scale-renewable-installations = ['infrastructure', 'environment']
+au-specialist-homelessness-services = ['social']
+au-state-territory-greenhouse-gas-inventory = ['environment']
+au-suburbs-councils = ['demographics', 'planning']
+au-threatened-species-ecological-communities = ['environment']
+au-tourism-satellite-account = ['economy']
+au-veteran-population-by-lga = ['social']
+au-waste-resource-recovery = ['environment']
+au-work-health-safety-jurisdictional-comparison = ['health', 'economy']
+au-youth-justice-supervision-statistics = ['justice']
+sa-adelaide-metro-gtfs = ['infrastructure']
+sa-adelaide-metro-patronage = ['infrastructure']
+sa-aged-care-services = ['social']
+sa-apprenticeships-traineeships = ['education']
+sa-boat-registrations-and-licences = ['infrastructure']
+sa-climate-station-data = ['environment']
+sa-concessions-cost-of-living-support = ['social']
+sa-container-deposit-scheme = ['environment']
+sa-courts-at-a-glance = ['justice']
+sa-crime-statistics = ['justice']
+sa-dogs-and-cats-online-data = ['environment']
+sa-driver-screening-tests = ['justice']
+sa-education-workforce = ['education', 'governance']
+sa-emergency-services-volunteers = ['justice']
+sa-epa-air-quality-monitoring = ['environment']
+sa-equal-opportunity-complaint-statistics = ['justice']
+sa-expiation-notices = ['justice']
+sa-foi-statistics = ['governance']
+sa-groundwater-prohibition-areas = ['environment']
+sa-health-ed-performance = ['health']
+sa-health-elective-surgery = ['health']
+sa-heritage-places = ['planning']
+sa-icac-corruption-oversight-statistics = ['governance', 'justice']
+sa-ict-investment-and-workforce = ['governance', 'infrastructure']
+sa-land-division-applications = ['planning']
+sa-local-government-elections = ['governance']
+sa-local-government-finances = ['governance', 'economy']
+sa-marine-park-zoning = ['environment']
+sa-mental-health-services = ['health']
+sa-metro-median-house-sales = ['economy']
+sa-mfs-fire-service-incidents = ['justice']
+sa-mineral-tenements = ['economy', 'planning']
+sa-native-vegetation-floristic-areas = ['environment']
+sa-notifiable-conditions-surveillance = ['health']
+sa-occupational-licences = ['economy']
+sa-ombudsman-complaint-statistics = ['governance']
+sa-planning-zones = ['planning']
+sa-population-projections = ['demographics']
+sa-primary-industries-scorecard = ['economy']
+sa-private-rental-report = ['economy']
+sa-public-library-statistics = ['social', 'education']
+sa-public-sector-executive-employment = ['governance']
+sa-residential-tenancy-bonds = ['economy']
+sa-retirement-villages-register = ['social']
+sa-road-crash-data = ['infrastructure']
+sa-sacat-case-statistics = ['justice']
+sa-school-locations = ['education']
+sa-screening-clearance-processing-timeframes = ['social']
+sa-social-housing = ['social']
+sa-state-government-finances = ['governance', 'economy']
+sa-tourism-visitor-statistics = ['economy']
+sa-vehicle-registrations-and-licences = ['infrastructure']
+sa-waste-levy-rates = ['environment']
+sa-water-quality = ['environment', 'health']

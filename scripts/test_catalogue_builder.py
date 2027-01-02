@@ -10,8 +10,9 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from typing import Any
 
-from catalogue_builder import build_catalogue, describe_coverage
+from catalogue_builder import build_catalogue, describe_coverage, look_up_domains
 
 REPO_ROOT = Path(__file__).parent.parent
 DATASETS_DIR = REPO_ROOT / 'original' / 'datasets'
@@ -71,7 +72,31 @@ class DescribeCoverage(unittest.TestCase):
             describe_coverage(['updated every night'])
 
 
+class LookUpDomains(unittest.TestCase):
+    def look_up(self, chosen: Any) -> list[str]:
+        names = {'health': 'Health', 'social': 'Social Services', 'justice': 'Justice'}
+        return look_up_domains('volunteers', {'names': names, 'datasets': {'volunteers': chosen}})
+
+    def test_keeps_the_main_domain_first(self):
+        self.assertEqual(self.look_up(['social', 'health']), ['social', 'health'])
+
+    def test_stops_when_a_dataset_has_no_entry(self):
+        with self.assertRaisesRegex(ValueError, 'domains.toml: add an entry for volunteers'):
+            look_up_domains('volunteers', {'names': {}, 'datasets': {}})
+
+    def test_stops_at_an_unknown_domain(self):
+        with self.assertRaisesRegex(ValueError, 'unknown domain, "social-services"'):
+            self.look_up(['social-services'])
+
+    def test_stops_without_a_list_of_one_or_two_different_domains(self):
+        for chosen in ('health', [], ['health', 'health'], ['health', 'social', 'justice']):
+            with self.subTest(chosen), self.assertRaisesRegex(ValueError, 'a list of one or two'):
+                self.look_up(chosen)
+
+
 class BuildCatalogue(unittest.TestCase):
+    domains = {'names': {'social': 'Social Services'}, 'datasets': {'volunteers': ['social']}}
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -84,7 +109,7 @@ class BuildCatalogue(unittest.TestCase):
         file.write_text(content, encoding='utf-8')
 
     def build(self, passages: list[str]) -> dict:
-        return build_catalogue(self.datasets_dir, {'volunteers': passages})[0]
+        return build_catalogue(self.datasets_dir, {'volunteers': passages}, self.domains)[0]
 
     def test_counts_data_files_in_all_subfolders(self):
         self.add_file('data/tidy.csv', '12345')
@@ -101,6 +126,10 @@ class BuildCatalogue(unittest.TestCase):
         dataset = self.build([])
         self.assertEqual((dataset['file_count'], dataset['size_bytes']), (0, 0))
 
+    def test_takes_the_domains_from_the_list_and_not_from_the_readme(self):
+        self.add_file('README.md', README + 'Department for Health and Wellbeing, road crash data\n')
+        self.assertEqual(self.build([])['domains'], ['social'])
+
     def test_the_download_date_is_not_coverage(self):
         self.assertEqual(self.build(['2012 to 2017'])['temporal_coverage'], '2012-2017')
 
@@ -110,23 +139,34 @@ class BuildCatalogue(unittest.TestCase):
 
     def test_stops_when_a_dataset_has_no_entry(self):
         with self.assertRaisesRegex(ValueError, 'add an entry for volunteers'):
-            build_catalogue(self.datasets_dir, {})
+            build_catalogue(self.datasets_dir, {}, self.domains)
 
 
 class PublishedCatalogue(unittest.TestCase):
     """The file that the site serves, against the dataset folders."""
 
     coverage = tomllib.loads((REPO_ROOT / 'scripts' / 'coverage.toml').read_text(encoding='utf-8'))
+    domains = tomllib.loads((REPO_ROOT / 'scripts' / 'domains.toml').read_text(encoding='utf-8'))
+    catalogue = json.loads(
+        (REPO_ROOT / 'web' / 'public' / 'data' / 'catalogue.json').read_text(encoding='utf-8')
+    )
+    how_to_update = 'Run uv run scripts/catalogue_builder.py, then pnpm format in web/'
 
     def test_matches_the_dataset_folders(self):
-        path = REPO_ROOT / 'web' / 'public' / 'data' / 'catalogue.json'
-        published = {d['id']: d for d in json.loads(path.read_text(encoding='utf-8'))['datasets']}
-        expected = {d['id']: d for d in build_catalogue(DATASETS_DIR, self.coverage)}
+        published = {d['id']: d for d in self.catalogue['datasets']}
+        expected = {d['id']: d for d in build_catalogue(DATASETS_DIR, self.coverage, self.domains)}
         out_of_date = [d for d in published | expected if published.get(d) != expected.get(d)]
-        self.assertEqual(out_of_date, [], 'Run uv run scripts/catalogue_builder.py, then pnpm format in web/')
+        self.assertEqual(out_of_date, [], self.how_to_update)
 
-    def test_every_coverage_entry_has_a_folder(self):
-        self.assertEqual(set(self.coverage), {d.name for d in DATASETS_DIR.iterdir() if d.is_dir()})
+    def test_names_the_same_domains(self):
+        # As lists, because the home page shows the domains in this order
+        published = [(d['id'], d['name']) for d in self.catalogue['domains']]
+        self.assertEqual(published, list(self.domains['names'].items()), self.how_to_update)
+
+    def test_every_entry_has_a_folder(self):
+        folders = {d.name for d in DATASETS_DIR.iterdir() if d.is_dir()}
+        self.assertEqual(set(self.coverage), folders)
+        self.assertEqual(set(self.domains['datasets']), folders)
 
 
 if __name__ == '__main__':

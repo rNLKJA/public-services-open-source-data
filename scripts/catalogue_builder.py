@@ -8,6 +8,7 @@ Scan original/datasets/*/README.md and build web/public/data/catalogue.json
 with metadata (name, domain tags, licence, temporal coverage, file count, total size).
 
 The years of coverage come from the README's own words, which coverage.toml lists for each dataset.
+The domains are chosen by hand, and domains.toml lists them for each dataset.
 """
 
 import json
@@ -23,29 +24,18 @@ from typing import Any
 # and scripts don't count, so a dataset that only links to its source has 0 files.
 DATA_FILE_TYPES = {'.csv', '.xlsx', '.xls', '.json', '.geojson', '.kmz', '.zip'}
 
-# Domain classification keywords (expand as needed)
-DOMAIN_KEYWORDS = {
-    'education': ['school', 'education', 'student', 'teacher', 'university', 'training', 'apprentice'],
-    'health': ['health', 'hospital', 'medical', 'mental health', 'ed performance', 'elective surgery', 'immunisation'],
-    'justice': ['police', 'crime', 'court', 'prison', 'icac', 'legal', 'criminal', 'ombudsman'],
-    'infrastructure': ['road', 'crash', 'vehicle', 'transport', 'building', 'land division'],
-    'environment': ['air quality', 'water', 'heritage', 'marine', 'vegetation', 'climate', 'waste', 'epa'],
-    'social': ['homelessness', 'child protection', 'ndis', 'disability', 'aged care', 'concession'],
-    'planning': ['land division', 'zoning', 'planning', 'building approval'],
-    'economy': ['tourism', 'primary industries', 'fisheries', 'renewable', 'employment', 'labour'],
-    'demographics': ['population', 'births', 'deaths', 'migration', 'census'],
-    'governance': ['foi', 'election', 'government finances', 'public sector'],
-}
 
-
-def classify_domain(name: str, content: str) -> list[str]:
-    """Classify dataset into domains based on name and content."""
-    text = (name + ' ' + content).lower()
-    domains = []
-    for domain, keywords in DOMAIN_KEYWORDS.items():
-        if any(kw in text for kw in keywords):
-            domains.append(domain)
-    return domains or ['other']
+def look_up_domains(dataset: str, domains: dict[str, dict[str, Any]]) -> list[str]:
+    """Give the dataset's domains from domains.toml, the main one first."""
+    if dataset not in domains['datasets']:
+        raise ValueError(f'domains.toml: add an entry for {dataset}')
+    chosen = domains['datasets'][dataset]
+    if len(chosen) not in (1, 2) or len(set(chosen)) != len(chosen):
+        raise ValueError(f"domains.toml: give {dataset} a list of one or two different domains, such as ['health']")
+    for domain in chosen:
+        if domain not in domains['names']:
+            raise ValueError(f'domains.toml: {dataset} has an unknown domain, "{domain}"')
+    return chosen
 
 
 def find_data_files(dataset_dir: Path) -> list[Path]:
@@ -97,7 +87,9 @@ def describe_coverage(passages: list[str]) -> str:
     return str(first) if first == last else f'{first}-{last}'
 
 
-def extract_metadata(readme_path: Path, coverage: dict[str, list[str]]) -> dict[str, Any] | None:
+def extract_metadata(
+    readme_path: Path, coverage: dict[str, list[str]], domains: dict[str, dict[str, Any]]
+) -> dict[str, Any] | None:
     """Extract metadata from a dataset README.md."""
     if not readme_path.exists():
         return None
@@ -117,12 +109,11 @@ def extract_metadata(readme_path: Path, coverage: dict[str, list[str]]) -> dict[
             raise ValueError(f'coverage.toml: the README of {dataset_name} no longer says "{passage}"')
 
     data_files = find_data_files(readme_path.parent)
-    domains = classify_domain(dataset_name, content)
 
     return {
         'id': dataset_name,
         'name': dataset_name.replace('-', ' ').title(),
-        'domains': domains,
+        'domains': look_up_domains(dataset_name, domains),
         'licence': licence,
         'temporal_coverage': describe_coverage(coverage[dataset_name]),
         'file_count': len(data_files),
@@ -131,13 +122,15 @@ def extract_metadata(readme_path: Path, coverage: dict[str, list[str]]) -> dict[
     }
 
 
-def build_catalogue(datasets_dir: Path, coverage: dict[str, list[str]]) -> list[dict[str, Any]]:
+def build_catalogue(
+    datasets_dir: Path, coverage: dict[str, list[str]], domains: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
     """Extract the metadata of every dataset folder that has a README.md."""
     catalogue = []
     for dataset_dir in sorted(datasets_dir.iterdir()):
         if not dataset_dir.is_dir():
             continue
-        metadata = extract_metadata(dataset_dir / 'README.md', coverage)
+        metadata = extract_metadata(dataset_dir / 'README.md', coverage, domains)
         if metadata:
             catalogue.append(metadata)
     return catalogue
@@ -153,7 +146,8 @@ def main():
         return
 
     coverage = tomllib.loads((repo_root / 'scripts' / 'coverage.toml').read_text(encoding='utf-8'))
-    catalogue = build_catalogue(datasets_dir, coverage)
+    domains = tomllib.loads((repo_root / 'scripts' / 'domains.toml').read_text(encoding='utf-8'))
+    catalogue = build_catalogue(datasets_dir, coverage, domains)
 
     # Ensure output directory exists
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -163,6 +157,7 @@ def main():
         json.dump({
             'generated': date.today().isoformat(),
             'dataset_count': len(catalogue),
+            'domains': [{'id': domain, 'name': name} for domain, name in domains['names'].items()],
             'datasets': catalogue,
         }, f, indent=2)
 

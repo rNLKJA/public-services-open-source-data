@@ -105,8 +105,9 @@ If you have already downloaded and documented the dataset:
 2. Create a new directory in `original/datasets/[dataset-id]/`
 3. Add the dataset files and a `README.md` following the existing format (see any dataset in `original/datasets/` as a template)
 4. Add the README's own words about the years it covers to `scripts/coverage.toml`
-5. Run `uv run scripts/catalogue_builder.py` to regenerate `web/public/data/catalogue.json`, then `pnpm format` in `web/` to format it
-6. Open a pull request with a clear description
+5. Add the dataset's one or two domains to `scripts/domains.toml`, which says what each domain covers
+6. Run `uv run scripts/catalogue_builder.py` to regenerate `web/public/data/catalogue.json`, then `pnpm format` in `web/` to format it
+7. Open a pull request with a clear description
 
 **Required README sections:**
 - Dataset name and source

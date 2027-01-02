@@ -8,6 +8,8 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'list',
   timeout: 90000,
+  // CI tests the site that it has just built
+  webServer: process.env.CI ? { command: 'pnpm start', url: 'http://localhost:3000' } : undefined,
   use: {
     trace: 'on-first-retry',
     video: 'on',

@@ -12,6 +12,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "test:browser": "playwright test catalogue.spec.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "showcase": "playwright test showcase.spec.ts --workers=1"
