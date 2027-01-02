@@ -15,7 +15,7 @@
 
 **Why:** The strict gate ensures every dataset is defensible for research use. Researchers need provenance (to cite), licence clarity (to republish findings), and field definitions (to interpret correctly). Aggregate-only prevents privacy breaches and regulatory exposure.
 
-**What happened:** Applied retroactively to 94 datasets curated July 2026, and none was removed. A check in January 2027 found that some of them have one row per person, licence or event, which criterion 2 excludes (see [DR-003](DR-003-aggregation-privacy.md)). The criteria prevented inclusion of 12 candidate datasets with unclear licences or missing field definitions.
+**What happened:** Applied retroactively to 94 datasets curated July 2026, and none was removed. A check in January 2027 found that some of them have one row per person, licence or event, which criterion 2 excludes (see [DR-003](DR-003-aggregation-privacy.md)). Other candidates were left out, for reasons such as an unsuitable licence, incomplete metadata or only being available as microdata. The repository has no record of how many there were. [LICENSE-DATA.md](../../LICENSE-DATA.md#explicitly-excluded-not-redistributed-here) names sources that were left out over their licence, or because they had no open data file to download.
 
 **What I'd change:** For version 2, consider a "provisional" tier for high-value datasets that meet 3/4 criteria, with a visible warning and a remediation tracker. This would surface useful-but-imperfect datasets while maintaining transparency about gaps.
 

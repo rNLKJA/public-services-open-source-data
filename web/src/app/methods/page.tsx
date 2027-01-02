@@ -93,9 +93,18 @@ export default function MethodsPage() {
               </li>
             </ol>
             <p>
-              This process curated 94 datasets from an initial scan of about 120 candidates. The 25
-              excluded datasets failed licence compatibility (8), metadata completeness (9), or were
-              microdata-only (8).
+              The catalogue holds 94 datasets. Other candidates were left out, for reasons such as
+              an unsuitable licence, incomplete metadata or only being available as microdata.{' '}
+              <a
+                href="https://github.com/rNLKJA/public-services-open-source-data/blob/master/LICENSE-DATA.md#explicitly-excluded-not-redistributed-here"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-federal-blue hover:underline"
+              >
+                LICENSE-DATA.md
+              </a>{' '}
+              names sources that were left out over their licence, or because they had no open data
+              file to download.
             </p>
           </div>
         </section>

@@ -71,7 +71,7 @@ All South Australian and Commonwealth government data redistributed in this repo
 - **Office of the Australian Information Commissioner data** (Notifiable Data Breaches (NDB) scheme statistics, July-December 2025): "The Office of the Australian Information Commissioner has applied the Creative Commons Attribution 4.0 International Licence to content on this website... Use of all or part of any material on this website must include the following attribution: Office of the Australian Information Commissioner website – www.oaic.gov.au © Commonwealth of Australia" — quoted verbatim from `oaic.gov.au/about-the-OAIC/copyright` (fetched this run), independently confirmed at the dataset level via data.gov.au's CKAN API (`license_id: cc-by-4.0`). Licensed [CC BY 4.0](http://creativecommons.org/licenses/by/4.0). See `datasets/au-notifiable-data-breaches-statistics/README.md`.
 - **Australian Bureau of Statistics data** (Personal Fraud, 2024-25): "© Commonwealth of Australia... All material presented on this website is provided under a Creative Commons Attribution 4.0 International licence" — quoted verbatim from `abs.gov.au/website-privacy-copyright-and-disclaimer`. Licensed [CC BY 4.0](http://creativecommons.org/licenses/by/4.0). See `datasets/au-personal-fraud-survey/README.md`.
 
-## Explicitly excluded (not CC BY, not redistributed here)
+## Explicitly excluded (not redistributed here)
 
 - **ACARA "My School" school location/profile data** — non-commercial, no-redistribution terms under the [My School Terms of Use](https://myschool.edu.au/terms-of-use). See `datasets/sa-school-locations/README.md`.
 - **SA Country Fire Service (CFS) / SAFECOM incident data** (Brigade Incidents, Fire Cause by Incident Group, Regional Incident Summary, Current Incidents feed) — licensed Creative Commons Attribution-NonCommercial-NoDerivs 4.0 (CC BY-NC-ND), which this repository's redistribution doesn't meet (non-commercial-only, no derivatives). See `datasets/sa-mfs-fire-service-incidents/README.md`.
@@ -89,4 +89,4 @@ All South Australian and Commonwealth government data redistributed in this repo
 
 ## Repository code and documentation
 
-Original scripts and documentation authored for this repository (not the redistributed government data itself) are provided under the MIT Licence.
+Original scripts and documentation authored for this repository (not the redistributed government data itself) are dedicated to the public domain under [CC0 1.0 Universal](LICENSE).
