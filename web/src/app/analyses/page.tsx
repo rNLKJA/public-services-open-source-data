@@ -25,11 +25,11 @@ export default function AnalysesPage() {
   );
 
   // Demo analysis 3: Effect size comparison
-  const groupA = [52, 54, 50, 53, 51, 55, 49, 52, 53, 54];
-  const groupB = [48, 46, 49, 47, 48, 45, 50, 47, 48, 46];
-  const meanA = meanInterval(groupA);
-  const meanB = meanInterval(groupB);
-  const effectDemo = cohensD(groupA, groupB);
+  const withProgram = [52, 54, 50, 53, 51, 55, 49, 52, 53, 54];
+  const withoutProgram = [48, 46, 49, 47, 48, 45, 50, 47, 48, 46];
+  const meanWith = meanInterval(withProgram);
+  const meanWithout = meanInterval(withoutProgram);
+  const effectDemo = cohensD(withProgram, withoutProgram);
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -89,6 +89,10 @@ export default function AnalysesPage() {
                 difference.
               </p>
               <p>
+                <strong>Assumption:</strong> Offences are independent of each other, with at most
+                one per resident, as the Wilson interval requires
+              </p>
+              <p>
                 <strong>Sample:</strong> {areaA.offences.toLocaleString()} offences among{' '}
                 {areaA.residents.toLocaleString()} residents in Area A, and{' '}
                 {areaB.offences.toLocaleString()} among {areaB.residents.toLocaleString()} in Area B
@@ -116,13 +120,15 @@ export default function AnalysesPage() {
               <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
                 Interpretation
               </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
                 Area A shows a higher reported offence rate ({rateA.rate.toFixed(1)} vs{' '}
                 {rateB.rate.toFixed(1)} per 1,000). It is {rateRatio.toFixed(1)} times as high, and
-                the two intervals don&apos;t overlap. However, a city centre&apos;s rate is inflated
-                by its daytime population (workers, visitors), which estimates of residents
-                don&apos;t count. A fairer comparison would use daytime population or restrict to
-                residential offences.
+                the two intervals don&apos;t overlap.
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                <strong>Limitation:</strong> A city centre&apos;s rate is inflated by its daytime
+                population (workers, visitors), which estimates of residents don&apos;t count. A
+                fairer comparison would use daytime population or restrict to residential offences.
               </p>
             </div>
           </div>
@@ -159,6 +165,10 @@ export default function AnalysesPage() {
                 seen ≤ 4h / total presentations)
               </p>
               <p>
+                <strong>Assumption:</strong> Patients are independent of each other, so one long
+                wait doesn&apos;t make the next one more likely
+              </p>
+              <p>
                 <strong>Sample:</strong> n = {edAnalysis.total.toLocaleString()} presentations in
                 one quarter
               </p>
@@ -192,7 +202,7 @@ export default function AnalysesPage() {
           </div>
         </section>
 
-        {/* Analysis 3: Paired Comparison */}
+        {/* Analysis 3: Comparison of Two Groups */}
         <section className="mb-16">
           <div className="flex items-start gap-3 mb-6">
             <BarChart3 className="h-6 w-6 text-federal-blue mt-1" />
@@ -212,13 +222,19 @@ export default function AnalysesPage() {
             </h3>
             <div className="prose prose-slate dark:prose-invert max-w-none text-sm mb-6">
               <p>
-                <strong>Scenario:</strong> Hypothetical comparison of student test scores before and
-                after an education intervention
+                <strong>Scenario:</strong> Hypothetical comparison of test scores between students
+                who took part in an education program and other students who didn&apos;t
               </p>
               <p>
-                <strong>Method:</strong> Cohen&apos;s d effect size for two independent groups. It
-                shows whether a difference is large enough to matter in practice, which a p-value
-                alone doesn&apos;t.
+                <strong>Method:</strong> Cohen&apos;s d effect size for two independent groups, with
+                a t-interval (95% CI) for each mean. The effect size helps to show whether a
+                difference is large enough to matter in practice, which a p-value alone
+                doesn&apos;t.
+              </p>
+              <p>
+                <strong>Assumption:</strong> Scores are independent and roughly normally distributed
+                in each group, as the t-intervals require. They vary by a similar amount in both
+                groups, as Cohen&apos;s d requires.
               </p>
               <p>
                 <strong>Sample:</strong> n = 10 per group (small sample for illustration)
@@ -227,18 +243,18 @@ export default function AnalysesPage() {
 
             <div className="space-y-4 mb-6">
               <ResultRow
-                label="Group A (control)"
-                value={meanA.estimate.toFixed(1)}
+                label="With the program"
+                value={meanWith.estimate.toFixed(1)}
                 unit="mean score"
-                ci={formatCI(meanA.estimate, meanA.lower, meanA.upper, 1)}
-                interpretation="Baseline performance"
+                ci={formatCI(meanWith.estimate, meanWith.lower, meanWith.upper, 1)}
+                interpretation="Students who took part"
               />
               <ResultRow
-                label="Group B (intervention)"
-                value={meanB.estimate.toFixed(1)}
+                label="Without the program"
+                value={meanWithout.estimate.toFixed(1)}
                 unit="mean score"
-                ci={formatCI(meanB.estimate, meanB.lower, meanB.upper, 1)}
-                interpretation="Post-intervention"
+                ci={formatCI(meanWithout.estimate, meanWithout.lower, meanWithout.upper, 1)}
+                interpretation="Students who didn't take part"
               />
               <ResultRow
                 label="Effect size (Cohen's d)"
@@ -247,7 +263,7 @@ export default function AnalysesPage() {
                 ci="Standardised mean difference"
                 interpretation={
                   effectDemo.interpretation === 'large'
-                    ? 'Practically meaningful effect'
+                    ? 'Practically meaningful difference'
                     : 'Effect size interpretation: small (d ≈ 0.2), medium (d ≈ 0.5), large (d ≥ 0.8)'
                 }
               />
@@ -257,13 +273,23 @@ export default function AnalysesPage() {
               <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
                 Why Effect Sizes Matter
               </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
+                The students with the program scored higher: {meanWith.estimate.toFixed(1)} against{' '}
+                {meanWithout.estimate.toFixed(1)} on average, a gap of{' '}
+                {(meanWith.estimate - meanWithout.estimate).toFixed(1)} points.
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
                 A statistically significant result (p &lt; 0.05) tells you the difference is
                 unlikely due to chance, but not whether the difference is large enough to matter.
                 Cohen&apos;s d quantifies the magnitude: d = {effectDemo.d.toFixed(2)} (
                 {effectDemo.interpretation}) means the groups differ by{' '}
                 {Math.abs(effectDemo.d).toFixed(1)} standard deviations—a substantive gap. Always
                 report both p-values and effect sizes.
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                <strong>Limitation:</strong> The students weren&apos;t assigned to the groups at
+                random, and there are only ten in each. Other differences between the groups could
+                explain the gap.
               </p>
             </div>
           </div>
@@ -301,6 +327,10 @@ export default function AnalysesPage() {
                 published state total. Report difference and % discrepancy.
               </p>
               <p>
+                <strong>Assumption:</strong> The 50 areas cover the whole state with no gaps or
+                overlaps, and both series use the same reference date
+              </p>
+              <p>
                 <strong>Expected result:</strong> Close match if geography definitions are aligned.
                 Each area is rounded to the nearest 10 people, so rounding can move the sum of 50
                 areas by up to 250.
@@ -335,11 +365,15 @@ export default function AnalysesPage() {
               <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
                 Why This Matters
               </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Cross-dataset consistency checks validate that datasets can be safely joined and
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
+                Cross-dataset consistency checks can show problems before datasets are joined or
                 compared. A large discrepancy would signal: (1) misaligned geographies (e.g., area
                 boundaries changed), (2) different estimation methods, or (3) data quality issues.
                 Here, the 0.002% difference is negligible, and rounding can explain all of it.
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                <strong>Limitation:</strong> Matching totals don&apos;t prove that every area is
+                right, because errors in different areas can cancel out.
               </p>
             </div>
           </div>
@@ -357,7 +391,7 @@ export default function AnalysesPage() {
                 <strong className="text-slate-900 dark:text-slate-100">
                   Confidence intervals:
                 </strong>{' '}
-                Wilson score for proportions, t-intervals or bootstrap for means
+                Wilson score for proportions, t-intervals for means
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -370,8 +404,8 @@ export default function AnalysesPage() {
             <li className="flex items-start gap-2">
               <span className="text-federal-blue mt-1">•</span>
               <span>
-                <strong className="text-slate-900 dark:text-slate-100">Assumptions:</strong>{' '}
-                Documented and tested where possible
+                <strong className="text-slate-900 dark:text-slate-100">Assumptions:</strong> Stated
+                for each analysis, but not tested, because the figures are made up
               </span>
             </li>
             <li className="flex items-start gap-2">

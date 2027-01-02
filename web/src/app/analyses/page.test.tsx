@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import AnalysesPage from './page';
 
-const text = renderToStaticMarkup(<AnalysesPage />)
+const html = renderToStaticMarkup(<AnalysesPage />);
+const text = html
   .replace(/<[^>]+>/g, ' ')
   .replace(/&#x27;/g, "'")
   .replace(/\s+/g, ' ');
@@ -17,9 +18,10 @@ describe('the case studies', () => {
     'Seen within 4 hours 82.0% (8,200/10,000) 82.0% (95% CI: 81.2–82.7%)',
     '82.0% (95% CI: 81.2–82.7%) of patients were seen within 4 hours',
     // The ten scores in each group
-    'Group A (control) 52.3 mean score 52.3 (95% CI: 50.9–53.7)',
-    'Group B (intervention) 47.4 mean score 47.4 (95% CI: 46.3–48.5)',
+    'With the program 52.3 mean score 52.3 (95% CI: 50.9–53.7)',
+    'Without the program 47.4 mean score 47.4 (95% CI: 46.3–48.5)',
     "Effect size (Cohen's d) 2.87 large",
+    'The students with the program scored higher: 52.3 against 47.4 on average, a gap of 4.9 points',
   ])('says "%s"', (figures) => {
     expect(text).toContain(figures);
   });
@@ -32,6 +34,15 @@ describe('the case studies', () => {
     ].map((pattern) => Number(text.match(pattern)![1].replace(/,/g, '')));
     expect(published - sum).toBe(difference);
     expect(text).toContain(`persons (${((100 * difference) / published).toFixed(3)}%)`);
+  });
+
+  it('states an assumption and a limitation in each one', () => {
+    const caseStudies = html.split('<section').filter((part) => part.includes('Case Study'));
+    expect(caseStudies).toHaveLength(4);
+    for (const caseStudy of caseStudies) {
+      expect(caseStudy).toContain('<strong>Assumption:</strong>');
+      expect(caseStudy).toContain('<strong>Limitation:</strong>');
+    }
   });
 
   it('puts no made-up figure beside the name of a real place or agency', () => {
