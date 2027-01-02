@@ -13,11 +13,11 @@
 3. **Permissive-only framework (chosen)** — CC BY, CC0, and explicit Crown Copyright reuse
    - **Selected:** Maximises dataset availability while ensuring redistribution and derivative works are permitted
 
-**Why:** Users need freedom to reshape (analysis-ready formats), republish (research papers, civic apps), and commercialise (policy consultancies, startups). Non-commercial and no-derivatives clauses block these use cases. Crown Copyright with explicit reuse permissions (e.g., "may be reproduced for research purposes") is functionally equivalent to CC BY.
+**Why:** Users need freedom to reshape (analysis-ready formats), republish (research papers, civic apps), and commercialise (policy consultancies, startups). Non-commercial and no-derivatives clauses block these use cases. Crown Copyright counts as having explicit reuse permissions only if its terms allow all three, which makes it functionally equivalent to CC BY for these uses. A permission such as "may be reproduced for research purposes" isn't enough, because it doesn't cover commercial use or changes to the data.
 
 **What happened:** 94 datasets curated (July 2026), most of them under CC BY 4.0. Candidates were left out if their licence forbids commercial use or derivatives, reserves all rights, or gives no clear reuse terms. [LICENSE-DATA.md](../../LICENSE-DATA.md#explicitly-excluded-not-redistributed-here) names sources that were left out this way, with the reason for each.
 
-**What I'd change:** Engage with agencies publishing under Crown Copyright to request migration to CC BY 4.0 for clarity. The functional rights are equivalent, but CC BY is machine-readable and internationally recognised.
+**What I'd change:** Engage with agencies publishing under Crown Copyright to request migration to CC BY 4.0 for clarity. Where their terms already allow all three uses, the functional rights are equivalent, but CC BY is machine-readable and internationally recognised.
 
 ---
 
