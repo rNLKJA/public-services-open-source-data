@@ -38,7 +38,8 @@ Rows without a name still carry some re-identification risk, as [DR-003](docs/de
 | SA Police (data.sa.gov.au) | CC BY 4.0 | See `LICENSE-DATA.md` |
 | SA Department for Education (data.sa.gov.au / location.sa.gov.au) | CC BY 4.0 (dataset) / CC BY 3.0 AU (metadata report) | See `LICENSE-DATA.md` |
 | Australian Bureau of Statistics | CC BY 4.0 | See `LICENSE-DATA.md` |
-| ACARA "My School" / Australian Schools List | **Not open** — non-commercial, no-redistribution terms | Excluded from this repository |
+| ACARA "My School" | **Not open** — non-commercial, no-redistribution terms | Excluded from this repository |
+| ACARA Australian Schools List | CC BY 4.0, as marked on its site | Not in this repository; see [Known gaps](#known-gaps-documented-not-hidden) |
 
 ## FAIR principles checklist
 
@@ -49,7 +50,8 @@ Rows without a name still carry some re-identification risk, as [DR-003](docs/de
 
 ## Known gaps (documented, not hidden)
 
-- **ACARA My School / Australian Schools List**: excluded due to restrictive licensing (non-commercial, no public redistribution).
+- **ACARA My School**: excluded due to restrictive licensing (non-commercial, no public redistribution).
+- **Australian Schools List**: also from ACARA, but its site is marked CC BY 4.0. It was left out in July 2026 because no bulk download had been confirmed. A check in January 2027 found that the site's search page offers its results as Excel, XML and JSON files, so the list is worth revisiting. See the [school locations README](original/datasets/sa-school-locations/README.md).
 - **Bulk raw file mirrors**: some source files are only offered as zipped Shapefile/CSV archives on domains this working environment's network policy blocks for direct download. Where that applies, the dataset's README documents the exact source URL and a fetch script instead of a stale or partial mirror, and — where the source also exposes a queryable API (as SA Police's expiation data does) — that live method instead. This is disclosed per-dataset rather than silently worked around.
 
 ## A note on scope and framing

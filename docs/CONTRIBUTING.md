@@ -30,7 +30,7 @@ Must be licensed under one of:
 - Creative Commons Attribution 4.0 International (CC BY 4.0)
 - Creative Commons Attribution 3.0 Australia (CC BY 3.0 AU)
 - CC0 1.0 Universal (public domain)
-- Crown Copyright **with explicit reuse permissions**
+- Crown Copyright **with explicit reuse permissions** that allow changes, republishing and commercial use (see [DR-002](decisions/DR-002-licence-compatibility.md))
 
 **Excluded licences:**
 - CC BY-NC (non-commercial restriction)
